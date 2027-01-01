@@ -123,9 +123,10 @@ The exact differences can be listed with `git diff 405ce1941` (the commit of WP 
 
 ## Removed files
 
-428 files were removed. By area:
+447 files were removed. By area:
 
 - `.github/` (workflows, templates and agent files of WP Media): 27 files
+- `AGENTS.md, .claude/` (instructions of WP Media for AI coding agents): 19 files
 - `assets/img/` (logos and pictures of WP Rocket, RocketCDN, Imagify and BackWPup): 14 files
 - `inc/Dependencies/GroupOne/WapClient/`: 36 files
 - `inc/Dependencies/WPMedia/PluginFamily/`: 9 files
