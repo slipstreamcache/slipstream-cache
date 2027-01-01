@@ -51,8 +51,7 @@
 		"composer/installers": "^1.0 || ^2.0",
 		"voku/simple_html_dom": "^4.8",
 		"wp-media/apply-filters-typed": "^1.0",
-		"wp-media/mcp-oauth": "2.0",
-		"wp-media/plugin-family": "1.0.8"
+		"wp-media/mcp-oauth": "2.0"
 	},
 	"require-dev": {
 		"php": "^7.4 || ^8",
@@ -78,7 +77,6 @@
 		"wp-media/monolog": "^0.0",
 		"wp-media/phpunit": "^3.3.2",
 		"wp-media/rocket-lazyload-common": "^3.0.22",
-		"wp-media/wp-imagify-partner": "^1.0",
 		"wpackagist-plugin/amp": "^1.1.4",
 		"wpackagist-plugin/cloudflare": "4.12.7",
 		"wpackagist-plugin/ewww-image-optimizer": "^8.4",
@@ -124,11 +122,9 @@
 				"mobiledetect/mobiledetectlib",
 				"wp-media/background-processing",
 				"wp-media/rocket-lazyload-common",
-				"wp-media/wp-imagify-partner",
 				"wp-media/monolog",
 				"league/container",
-				"berlindb/core",
-				"wp-media/plugin-family"
+				"berlindb/core"
 			],
 			"override_autoload": {
 				"mobiledetect/mobiledetectlib": {
@@ -137,9 +133,7 @@
 					}
 				}
 			}
-		},
-		"plugin_domain": "rocket",
-		"imagify_partner": "wp-rocket"
+		}
 	},
 	"scripts": {
 		"test-unit": "\"vendor/bin/phpunit\" --testsuite unit --colors=always --configuration tests/Unit/phpunit.xml.dist",
@@ -260,13 +254,11 @@
 		"phpcs:fix": "phpcbf",
 		"post-install-cmd": [
 			"\"vendor/bin/mozart\" compose",
-			"composer dump-autoload",
-			"WP_Rocket\\Dependencies\\WPMedia\\PluginFamily\\PostInstall::apply_text_domain"
+			"composer dump-autoload"
 		],
 		"post-update-cmd": [
 			"\"vendor/bin/mozart\" compose",
-			"composer dump-autoload",
-			"WP_Rocket\\Dependencies\\WPMedia\\PluginFamily\\PostInstall::apply_text_domain"
+			"composer dump-autoload"
 		],
 		"report-code-coverage": "\"vendor/bin/phpcov\" merge tests/report --clover tests/report/coverage.clover"
 	}

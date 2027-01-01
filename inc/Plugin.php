@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace WP_Rocket;
 
-use Imagify_Partner;
 use WP_Rocket\Dependencies\League\Container\Container;
 use WP_Rocket\Admin\{Options, Options_Data};
 use WP_Rocket\Engine\Admin\API\ServiceProvider as APIServiceProvider;
@@ -189,12 +188,6 @@ class Plugin {
 	 * @return array array of subscribers.
 	 */
 	private function init_admin_subscribers() {
-		if ( ! Imagify_Partner::has_imagify_api_key() ) {
-			$imagify = new Imagify_Partner( 'wp-rocket' );
-			$imagify->init();
-			remove_action( 'imagify_assets_enqueued', 'imagify_dequeue_sweetalert_wprocket' );
-		}
-
 		$this->container->addServiceProvider( new SettingsServiceProvider() );
 		$this->container->addServiceProvider( new EngineAdminServiceProvider() );
 		$this->container->addServiceProvider( new OptimizationAdminServiceProvider() );

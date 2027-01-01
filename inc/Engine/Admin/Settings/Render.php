@@ -3,7 +3,6 @@ namespace WP_Rocket\Engine\Admin\Settings;
 
 use stdClass;
 use WP_Rocket\Abstract_Render;
-use WP_Rocket\Dependencies\WPMedia\PluginFamily\Model\PluginFamily;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,26 +30,6 @@ class Render extends Abstract_Render {
 	 * @var array
 	 */
 	private $hidden_settings;
-
-	/**
-	 * Plugin family
-	 *
-	 * @var PluginFamily
-	 *
-	 * @since 3.17.2
-	 */
-	protected $plugin_family;
-
-	/**
-	 * Creates an instance of the object.
-	 *
-	 * @param string       $template_path Template path.
-	 * @param PluginFamily $plugin_family Plugin Family Instance.
-	 */
-	public function __construct( string $template_path, PluginFamily $plugin_family ) {
-		parent::__construct( $template_path );
-		$this->plugin_family = $plugin_family;
-	}
 
 	/**
 	 * Sets the settings value.
@@ -268,37 +247,6 @@ class Render extends Abstract_Render {
 
 			echo $this->generate( 'page-sections/' . $id, $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
 		}
-	}
-
-	/**
-	 * Renders the Imagify banner at the top of the Image & Media page.
-	 *
-	 * Renders the enabled banner while the Imagify plugin is active, the promo banner otherwise.
-	 * Renders nothing for white label accounts, or when an API key is saved and Imagify is inactive.
-	 *
-	 * @since 3.24
-	 *
-	 * @param array $args Array of arguments to populate the template.
-	 *
-	 * @return void
-	 */
-	public function render_imagify_banner( $args ) {
-		if ( rocket_get_constant( 'WP_ROCKET_WHITE_LABEL_ACCOUNT' ) ) {
-			return;
-		}
-
-		if ( \Imagify_Partner::is_imagify_activated() ) {
-			echo $this->generate( 'partials/imagify-banner-enabled', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-
-			return;
-		}
-
-		// The partner install/activate flow is not available once an API key is saved, same as the former Imagify page.
-		if ( \Imagify_Partner::has_imagify_api_key() ) {
-			return;
-		}
-
-		echo $this->generate( 'partials/imagify-banner', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
 	}
 
 	/**
@@ -539,105 +487,6 @@ class Render extends Abstract_Render {
 	}
 
 	/**
-	 * Returns the data of the Imagify card of the Dashboard sidebar.
-	 *
-	 * Same rules as render_imagify_banner(): nothing for white label accounts, while Imagify is active,
-	 * or when an API key is saved.
-	 *
-	 * @since 3.24
-	 *
-	 * @return array Card data, empty when the card must not be displayed.
-	 */
-	public function get_imagify_addon_card_data(): array {
-		if ( rocket_get_constant( 'WP_ROCKET_WHITE_LABEL_ACCOUNT' ) ) {
-			return [];
-		}
-
-		$imagify = $this->get_imagify_partner_data();
-
-		if ( $imagify['activated'] || $imagify['has_api_key'] ) {
-			return [];
-		}
-
-		return [
-			'id'           => 'imagify',
-			'title'        => __( 'Make images up to 80% lighter', 'rocket' ),
-			'image'        => [
-				'src'    => rocket_get_constant( 'WP_ROCKET_ASSETS_IMG_URL' ) . 'wpr-imagify-card.jpg',
-				'alt'    => __( 'Comparison between an unoptimized 1.4MB image and the same image optimized with Imagify at 0.4MB', 'rocket' ),
-				'width'  => 266,
-				'height' => 137,
-			],
-			'lead'         => __( 'Give your website an extra speed boost.', 'rocket' ),
-			'text'         => __( 'Optimize your images in one click with Imagify.', 'rocket' ),
-			'list'         => array_column( $this->get_imagify_benefits(), 'text' ),
-			'button_label' => __( 'Install Imagify', 'rocket' ),
-			'button_url'   => $imagify['url'],
-			'is_external'  => false,
-		];
-	}
-
-	/**
-	 * Returns the Imagify benefits, shared by the Imagify banner and the Imagify card.
-	 *
-	 * @since 3.24
-	 *
-	 * @return array[] Benefits, with the image file name and the text (only <strong> tags).
-	 */
-	public function get_imagify_benefits(): array {
-		return [
-			[
-				'image' => 'wpr-imagify-benefit-1.png',
-				// Translators: %1$s = <strong>, %2$s = </strong>.
-				'text'  => sprintf( esc_html__( '%1$sCompress all your images%2$s in one click', 'rocket' ), '<strong>', '</strong>' ),
-			],
-			[
-				'image' => 'wpr-imagify-benefit-2.png',
-				// Translators: %1$s = <strong>, %2$s = </strong>.
-				'text'  => sprintf( esc_html__( '%1$sConvert images%2$s to WebP and Avif', 'rocket' ), '<strong>', '</strong>' ),
-			],
-			[
-				'image' => 'wpr-imagify-benefit-3.png',
-				// Translators: %1$s = <strong>, %2$s = </strong>.
-				'text'  => sprintf( esc_html__( '%1$sResize your images%2$s on the fly', 'rocket' ), '<strong>', '</strong>' ),
-			],
-			[
-				'image' => 'wpr-imagify-benefit-4.png',
-				// Translators: %1$s = <strong>, %2$s = </strong>.
-				'text'  => sprintf( esc_html__( 'Free plan %1$sincludes 20MB/month%2$s (around 200 images)', 'rocket' ), '<strong>', '</strong>' ),
-			],
-		];
-	}
-
-	/**
-	 * Returns the Imagify partner state used by the Imagify card.
-	 *
-	 * @since 3.24
-	 *
-	 * @return array {
-	 *     @type bool   $activated   Whether Imagify is active.
-	 *     @type bool   $has_api_key Whether an Imagify API key is saved.
-	 *     @type string $url         Post install URL of the Imagify partner flow (installs when needed, then activates).
-	 * }
-	 */
-	protected function get_imagify_partner_data(): array {
-		return [
-			'activated'   => (bool) \Imagify_Partner::is_imagify_activated(),
-			'has_api_key' => (bool) \Imagify_Partner::has_imagify_api_key(),
-			'url'         => (string) ( new \Imagify_Partner( 'wp-rocket' ) )->get_post_install_url(),
-		];
-	}
-
-	/**
-	 * Render the Tutorials page section.
-	 *
-	 * @since 3.4
-	 */
-	public function render_tutorials_section() {
-		echo $this->generate( 'page-sections/tutorials' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-	}
-
-	/**
 	 * Render the tools page section.
 	 *
 	 * @param array $data Data to pass to the template.
@@ -646,19 +495,6 @@ class Render extends Abstract_Render {
 	 */
 	public function render_tools_section( $data = [] ) {
 		echo $this->generate( 'page-sections/tools', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-	}
-
-	/**
-	 * Render the plugins page section.
-	 *
-	 * @since 3.17.2
-	 */
-	public function render_plugin_section() {
-		$plugin_family = $this->plugin_family->get_filtered_plugins( 'wp-rocket/wp-rocket' );
-
-		$data = $plugin_family['categorized'];
-
-		echo $this->generate( 'page-sections/plugins', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
 	}
 
 	/**

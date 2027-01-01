@@ -231,42 +231,6 @@ class Page extends Abstract_Render {
 	}
 
 	/**
-	 * Enqueues WP Rocket scripts on the settings page
-	 *
-	 * @since 3.6.1
-	 *
-	 * @param string $hook The current admin page.
-	 *
-	 * @return void
-	 */
-	public function enqueue_rocket_scripts( $hook ) {
-		if ( 'settings_page_wprocket' !== $hook ) {
-			return;
-		}
-
-		wp_enqueue_script( 'wistia-e-v1', 'https://fast.wistia.com/assets/external/E-v1.js', [], null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	}
-
-	/**
-	 * Appends the Imagify card to the add-on cards of the Dashboard sidebar.
-	 *
-	 * @since 3.24
-	 *
-	 * @param array $cards Add-on cards data.
-	 *
-	 * @return array
-	 */
-	public function add_imagify_addon_card( array $cards ): array {
-		$card = $this->render->get_imagify_addon_card_data();
-
-		if ( ! empty( $card ) ) {
-			$cards[] = $card;
-		}
-
-		return $cards;
-	}
-
-	/**
 	 * Appends the "Cache files" action to the quick actions of the Dashboard sidebar.
 	 *
 	 * @since 3.24.4
@@ -292,24 +256,6 @@ class Page extends Abstract_Render {
 		];
 
 		return $actions;
-	}
-
-	/**
-	 * Adds the async attribute to the Wistia script
-	 *
-	 * @since 3.6.1
-	 *
-	 * @param string $tag    The <script> tag for the enqueued script.
-	 * @param string $handle The script's registered handle.
-	 *
-	 * @return string
-	 */
-	public function async_wistia_script( $tag, $handle ) {
-		if ( 'wistia-e-v1' !== $handle ) {
-			return $tag;
-		}
-
-		return str_replace( ' src', ' async src', $tag );
 	}
 
 	/**
@@ -868,11 +814,6 @@ class Page extends Abstract_Render {
 
 		$this->settings->add_settings_sections(
 			[
-				'imagify_banner_section'    => [
-					'title' => __( 'Imagify', 'rocket' ),
-					'type'  => 'render_imagify_banner',
-					'page'  => 'media',
-				],
 				'lazyload_section'          => [
 					'title'       => __( 'LazyLoad', 'rocket' ),
 					'type'        => 'fields_container',
@@ -1859,12 +1800,6 @@ class Page extends Abstract_Render {
 			);
 		}
 
-		if ( rocket_valid_key() && ! \Imagify_Partner::has_imagify_api_key() ) {
-			$imagify_link = '<a href="#media">';
-		} else {
-			$imagify_link = '<a href="https://wordpress.org/plugins/imagify/" target="_blank" rel="noopener noreferrer">';
-		}
-
 		$this->settings->add_settings_fields(
 			[
 				'cache_webp' =>
@@ -1887,14 +1822,7 @@ class Page extends Abstract_Render {
 								'height' => 135,
 							],
 							'title'             => __( 'Improve browser compatibility for WebP images.', 'rocket' ),
-							// translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
-							'description'       => sprintf(
-							// translators: %1$s and %3$s = opening <a> tag, %2$s = closing </a> tag.
-								__( 'Enable this option if you would like WP Rocket to serve WebP images to compatible browsers. Please note that WP Rocket cannot create WebP images for you. To create WebP images we recommend %1$sImagify%2$s. %3$sMore info%2$s', 'rocket' ),
-								$imagify_link,
-								'</a>',
-								'<a href="' . esc_url( $webp_beacon['url'] ) . '" data-wpr-more-info data-beacon-article="' . esc_attr( $webp_beacon['id'] ) . '" target="_blank" rel="noopener noreferrer">'
-							),
+							'description'       => __( 'Enable this option if you would like the plugin to serve WebP images to compatible browsers. Please note that the plugin cannot create WebP images for you.', 'rocket' ),
 							'section'           => 'one_click',
 							'page'              => 'addons',
 							'settings_page'     => 'webp',

@@ -49,24 +49,3 @@ function rocket_add_admin_css_js_everywhere() {
 }
 add_action( 'admin_enqueue_scripts', 'rocket_add_admin_css_js_everywhere', 11 );
 
-/**
- * Add CSS & JS files for the Imagify installation call to action
- *
- * @since 2.7
- */
-function rocket_enqueue_modal_plugin() {
-	$boxes = get_user_meta( get_current_user_id(), 'rocket_boxes', true );
-
-	if ( defined( 'IMAGIFY_VERSION' ) || in_array( 'rocket_imagify_notice', (array) $boxes, true ) || 1 === get_option( 'wp_rocket_dismiss_imagify_notice' ) || ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-
-	wp_enqueue_style( 'plugin-install' );
-
-	wp_enqueue_script( 'plugin-install' );
-	wp_enqueue_script( 'updates' );
-	add_thickbox();
-}
-add_action( 'admin_print_styles-media-new.php', 'rocket_enqueue_modal_plugin' );
-add_action( 'admin_print_styles-upload.php', 'rocket_enqueue_modal_plugin' );
-add_action( 'admin_print_styles-settings_page_' . WP_ROCKET_PLUGIN_SLUG, 'rocket_enqueue_modal_plugin' );

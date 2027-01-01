@@ -75,8 +75,6 @@ settings_errors( $data['slug'] ); ?>
 			<?php
 			if ( rocket_valid_key() ) {
 				$this->render_tools_section( $data['tools_page'] );
-				$this->render_tutorials_section();
-				$this->render_plugin_section();
 			}
 			?>
 			<script>
