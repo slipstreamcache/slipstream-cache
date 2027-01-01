@@ -45,11 +45,8 @@ define( 'WP_ROCKET_WP_VERSION_TESTED',     '7.2' );
 define( 'WP_ROCKET_PHP_VERSION',           '7.4' );
 define( 'WP_ROCKET_PRIVATE_KEY',           false );
 define( 'WP_ROCKET_SLUG',                  'wp_rocket_settings' );
-define( 'WP_ROCKET_WEB_MAIN',              'https://wp-rocket.me/' );
-define( 'WP_ROCKET_WEB_API',               WP_ROCKET_WEB_MAIN . 'api/wp-rocket/' ); // only used in deprecated code.
-define( 'WP_ROCKET_WEB_CHECK',             WP_ROCKET_WEB_MAIN . 'check_update.php' ); // only used in deprecated code.
-define( 'WP_ROCKET_WEB_VALID',             WP_ROCKET_WEB_MAIN . 'valid_key.php' ); // only used in deprecated code.
-define( 'WP_ROCKET_WEB_INFO',              WP_ROCKET_WEB_MAIN . 'plugin_information.php' ); // only used in deprecated code.
+define( 'SLIPSTREAM_CACHE_URL',            'https://github.com/slipstreamcache/slipstream-cache' );
+define( 'WP_ROCKET_WEB_MAIN',              SLIPSTREAM_CACHE_URL . '/' ); // Internal name kept; it now holds the Slipstream Cache project address.
 define( 'WP_ROCKET_FILE',                  __FILE__ );
 define( 'WP_ROCKET_PATH',                  realpath( plugin_dir_path( WP_ROCKET_FILE ) ) . '/' );
 define( 'WP_ROCKET_INC_PATH',              realpath( WP_ROCKET_PATH . 'inc/' ) . '/' );

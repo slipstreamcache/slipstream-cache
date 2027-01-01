@@ -124,14 +124,8 @@ function rocket_is_ssl_website() {
  * @since 2.7
  */
 function get_rocket_documentation_url() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	$langs  = [
-		'fr_FR' => 'fr.',
-	];
-	$lang   = get_locale();
-	$prefix = isset( $langs[ $lang ] ) ? $langs[ $lang ] : '';
-	$url    = "https://{$prefix}docs.wp-rocket.me/?utm_source=wp_plugin&utm_medium=wp_rocket";
-
-	return $url;
+	// Slipstream Cache: the documentation is the README of the project.
+	return SLIPSTREAM_CACHE_URL . '#readme';
 }
 
 /**
@@ -143,17 +137,8 @@ function get_rocket_documentation_url() { // phpcs:ignore WordPress.NamingConven
  * @return string URL in the correct language
  */
 function get_rocket_faq_url() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	$langs  = [
-		'de' => 1,
-		'es' => 1,
-		'fr' => 1,
-		'it' => 1,
-	];
-	$locale = explode( '_', get_locale() );
-	$lang   = isset( $langs[ $locale[0] ] ) ? $locale[0] . '/' : '';
-	$url    = WP_ROCKET_WEB_MAIN . "{$lang}faq/?utm_source=wp_plugin&utm_medium=wp_rocket";
-
-	return $url;
+	// Slipstream Cache: there is no separate FAQ, the README of the project answers the common questions.
+	return SLIPSTREAM_CACHE_URL . '#readme';
 }
 
 /**

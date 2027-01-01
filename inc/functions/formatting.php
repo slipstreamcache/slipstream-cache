@@ -536,47 +536,12 @@ function rocket_url_to_path( $url, array $zones = [ 'all' ] ) {
  * @return string The URL.
  */
 function rocket_get_external_url( $target, $query_args = [] ) {
-	$site_url = WP_ROCKET_WEB_MAIN;
-
+	// Slipstream Cache has no vendor website, account area or paid support: every target leads to the project page.
 	switch ( $target ) {
 		case 'support':
-			$locale = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
-			$paths  = [
-				'default' => 'support',
-				'fr_FR'   => 'fr/support',
-				'fr_CA'   => 'fr/support',
-				'it_IT'   => 'it/supporto',
-				'de_DE'   => 'de/support',
-				'es_ES'   => 'es/soporte',
-			];
-
-			$url = isset( $paths[ $locale ] ) ? $paths[ $locale ] : $paths['default'];
-			$url = $site_url . $url . '/';
-			break;
 		case 'contact':
-			$url = $site_url . 'contact/';
-			break;
-		case 'account':
-			$locale = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
-			$paths  = [
-				'default' => 'account',
-				'fr_FR'   => 'fr/compte',
-				'fr_CA'   => 'fr/compte',
-				'it_IT'   => 'it/account/',
-				'de_DE'   => 'de/konto/',
-				'es_ES'   => 'es/cuenta/',
-			];
-
-			$url = isset( $paths[ $locale ] ) ? $paths[ $locale ] : $paths['default'];
-			$url = $site_url . $url . '/';
-			break;
+			return SLIPSTREAM_CACHE_URL . '/issues';
 		default:
-			$url = $site_url;
+			return SLIPSTREAM_CACHE_URL;
 	}
-
-	if ( $query_args ) {
-		$url = add_query_arg( $query_args, $url );
-	}
-
-	return $url;
 }

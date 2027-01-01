@@ -60,7 +60,6 @@
 		"brain/monkey": "^2.8",
 		"coenjacobs/mozart": "^0.7",
 		"dealerdirect/phpcodesniffer-composer-installer": "^0.7.0",
-		"groupone/wap-client": "^3.2.2",
 		"league/container": "^4.2",
 		"mnsami/composer-custom-directory-installer": "^2.0",
 		"mobiledetect/mobiledetectlib": "^3.74",
@@ -96,8 +95,7 @@
 		"classmap": [
 			"inc/classes",
 			"inc/vendors/classes",
-			"inc/deprecated",
-			"inc/Dependencies/GroupOne/WapClient"
+			"inc/deprecated"
 		],
 		"exclude-from-classmap": [
 			"inc/vendors/classes/class-rocket-mobile-detect.php",
@@ -130,18 +128,12 @@
 				"wp-media/monolog",
 				"league/container",
 				"berlindb/core",
-				"wp-media/plugin-family",
-				"groupone/wap-client"
+				"wp-media/plugin-family"
 			],
 			"override_autoload": {
 				"mobiledetect/mobiledetectlib": {
 					"psr-4": {
 						"Detection\\": "src/"
-					}
-				},
-				"groupone/wap-client": {
-					"psr-4": {
-						"GroupOne\\WapClient\\": ""
 					}
 				}
 			}

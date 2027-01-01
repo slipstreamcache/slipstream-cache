@@ -7,7 +7,6 @@ use WP_Rocket\Engine\Container\IndexedDefinitionAggregate;
 use WP_Rocket\Dependencies\League\Container\Argument\Literal\StringArgument;
 use WP_Rocket\Dependencies\League\Container\Container;
 use WP_Rocket\Engine\Admin\Beacon\ServiceProvider as BeaconServiceProvider;
-use WP_Rocket\Engine\Support\ServiceProvider as SupportServiceProvider;
 use WP_Rocket\ServiceProvider\Options as OptionsServiceProvider;
 use WP_Rocket\ThirdParty\Hostings\HostResolver;
 use WP_Rocket\ThirdParty\Hostings\ServiceProvider as HostingsServiceProvider;
@@ -41,7 +40,6 @@ class Deactivation {
 
 		$container->addServiceProvider( new OptionsServiceProvider() );
 		$container->addServiceProvider( new BeaconServiceProvider() );
-		$container->addServiceProvider( new SupportServiceProvider() );
 		$container->addServiceProvider( new ServiceProvider() );
 		$container->addServiceProvider( new HostingsServiceProvider() );
 

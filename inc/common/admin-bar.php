@@ -227,21 +227,8 @@ function rocket_admin_bar( $wp_admin_bar ) {
 	do_action( 'rocket_admin_bar_items', $wp_admin_bar );
 
 	if ( current_user_can( 'rocket_manage_options' ) ) {
-		$rocketcdn_status = get_transient( 'rocketcdn_status' );
-
-		if ( isset( $rocketcdn_status['subscription_active'] ) && 'running' === $rocketcdn_status['subscription_active'] ) {
-			$wp_admin_bar->add_menu(
-				[
-					'parent' => 'wp-rocket',
-					'id'     => 'purge-cdn-cache',
-					'title'  => __( 'Purge RocketCDN cache', 'rocket' ),
-					'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=rocket_purge_rocketcdn' . $referer ), 'rocket_purge_rocketcdn' ),
-				]
-			);
-		}
-
 		/**
-		 * Go to WP Rocket Documentation.
+		 * Go to the documentation.
 		 */
 		$wp_admin_bar->add_menu(
 			[
@@ -249,39 +236,6 @@ function rocket_admin_bar( $wp_admin_bar ) {
 				'id'     => 'docs',
 				'title'  => __( 'Documentation', 'rocket' ),
 				'href'   => get_rocket_documentation_url(),
-			]
-		);
-
-		/**
-		 * Go to WP Rocket FAQ.
-		 */
-		$wp_admin_bar->add_menu(
-			[
-				'parent' => 'wp-rocket',
-				'id'     => 'faq',
-				'title'  => __( 'FAQ', 'rocket' ),
-				'href'   => get_rocket_faq_url(),
-			]
-		);
-
-		/**
-		 * Go to WP Rocket Support, or to the contact page when the assistant is not available.
-		 */
-		$container    = apply_filters( 'rocket_container', null );
-		$no_assistant = $container && ! $container->get( 'support_subscriber' )->has_assistant();
-
-		$wp_admin_bar->add_menu(
-			[
-				'parent' => 'wp-rocket',
-				'id'     => 'support',
-				'title'  => __( 'Support', 'rocket' ),
-				'href'   => rocket_get_external_url(
-					$no_assistant ? 'contact' : 'support',
-					[
-						'utm_source' => 'wp_plugin',
-						'utm_medium' => 'wp_rocket',
-					]
-				),
 			]
 		);
 	}

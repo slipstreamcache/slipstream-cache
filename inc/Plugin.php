@@ -44,7 +44,6 @@ use WP_Rocket\Engine\Plugin\ServiceProvider as PluginServiceProvider;
 use WP_Rocket\Engine\Preload\Links\ServiceProvider as PreloadLinksServiceProvider;
 use WP_Rocket\Engine\Preload\ServiceProvider as PreloadServiceProvider;
 use WP_Rocket\Engine\Saas\ServiceProvider as SaasAdminServiceProvider;
-use WP_Rocket\Engine\Support\ServiceProvider as SupportServiceProvider;
 use WP_Rocket\ServiceProvider\Common_Subscribers;
 use WP_Rocket\ServiceProvider\Options as OptionsServiceProvider;
 use WP_Rocket\ThirdParty\Hostings\ServiceProvider as HostingsServiceProvider;
@@ -156,7 +155,6 @@ class Plugin {
 		$this->container->addServiceProvider( new SlipstreamServiceProvider() );
 
 		$this->container->addServiceProvider( new AdminDatabaseServiceProvider() );
-		$this->container->addServiceProvider( new SupportServiceProvider() );
 		$this->container->addServiceProvider( new BeaconServiceProvider() );
 		$this->container->addServiceProvider( new RocketCDNServiceProvider() );
 		$this->container->addServiceProvider( new CacheServiceProvider() );
@@ -213,7 +211,6 @@ class Plugin {
 		$this->container->addServiceProvider( new RocketInsightsServiceProvider() );
 
 		$subscribers = [
-			'beacon',
 			'settings_page_subscriber',
 			'deactivation_intent_subscriber',
 			'hummingbird_subscriber',
@@ -347,7 +344,6 @@ class Plugin {
 			'preload_links_admin_subscriber',
 			'preload_links_subscriber',
 			'preload_cron_subscriber',
-			'support_subscriber',
 			'mod_pagespeed',
 			'webp_subscriber',
 			'webp_admin_subscriber',

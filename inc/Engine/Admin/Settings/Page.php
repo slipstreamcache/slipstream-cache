@@ -2227,9 +2227,6 @@ class Page extends Abstract_Render {
 	 *
 	 * @return void
 	 */
-	public function render_support_launcher( string $url ): void {
-		echo $this->generate( 'settings/support-launcher', [ 'url' => $url ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-	}
 
 	/**
 	 * Callback method for the AJAX request to mobile cache.

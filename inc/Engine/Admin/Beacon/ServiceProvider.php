@@ -41,7 +41,6 @@ class ServiceProvider extends AbstractServiceProvider {
 				[
 					'options',
 					new StringArgument( $this->getContainer()->get( 'template_path' ) . '/settings' ),
-					'support_data',
 				]
 			);
 	}
