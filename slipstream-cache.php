@@ -20,7 +20,8 @@
  * Slipstream Cache is a modified version of WP Rocket (https://github.com/wp-media/wp-rocket),
  * distributed under the GNU General Public License, version 2 or later.
  * This file was renamed from wp-rocket.php and modified for Slipstream Cache on 2027-01-01:
- * plugin header, check for the original plugin, removal of the licence data include.
+ * plugin header, check for the original plugin, protection of the shared data when the
+ * original plugin is deleted, removal of the licence data include.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,12 +31,21 @@ defined( 'ABSPATH' ) || exit;
  * so it must not load when the original plugin is loaded or active on the site.
  */
 require_once __DIR__ . '/inc/Slipstream/guard.php';
+require_once __DIR__ . '/inc/Slipstream/shared-data.php';
 
 if ( slipstream_cache_original_plugin_active( __FILE__ ) ) {
 	add_action( 'admin_init', 'slipstream_cache_stand_down' );
 	add_action( 'admin_notices', 'slipstream_cache_conflict_notice' );
 	add_action( 'network_admin_notices', 'slipstream_cache_conflict_notice' );
 
+	return;
+}
+
+/*
+ * The uninstall routine of WP Rocket erases the settings, the cache and the database tables that both plugins share.
+ * In the request that deletes WP Rocket, Slipstream Cache only keeps that data in place and loads nothing else.
+ */
+if ( slipstream_cache_guard_shared_data( __FILE__ ) ) {
 	return;
 }
 
