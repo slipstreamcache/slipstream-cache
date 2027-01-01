@@ -32,11 +32,15 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inc/Slipstream/guard.php';
 
 if ( slipstream_cache_original_plugin_active( __FILE__ ) ) {
+	add_action( 'admin_init', 'slipstream_cache_stand_down' );
 	add_action( 'admin_notices', 'slipstream_cache_conflict_notice' );
 	add_action( 'network_admin_notices', 'slipstream_cache_conflict_notice' );
 
 	return;
 }
+
+add_action( 'admin_notices', 'slipstream_cache_original_blocked_notice' );
+add_action( 'network_admin_notices', 'slipstream_cache_original_blocked_notice' );
 
 // Rocket defines.
 define( 'WP_ROCKET_VERSION',               '3.24.5' );

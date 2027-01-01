@@ -6,7 +6,9 @@
  * functions, classes and option names. The two plugins therefore cannot run
  * on the same site at the same time. This file holds the check used by the
  * main plugin file and by uninstall.php to stay out of the way when the
- * original plugin is loaded or active.
+ * original plugin is loaded or active: Slipstream Cache then loads nothing,
+ * deactivates itself the next time an administrator opens the dashboard, and
+ * explains why.
  *
  * New file, added for Slipstream Cache on 2027-01-01.
  *
@@ -54,6 +56,57 @@ if ( ! function_exists( 'slipstream_cache_original_plugin_active' ) ) {
 	}
 }
 
+if ( ! function_exists( 'slipstream_cache_stand_down' ) ) {
+	/**
+	 * Deactivates Slipstream Cache when the original plugin is active.
+	 *
+	 * An active plugin that loads nothing would never run its activation routine.
+	 * Once deactivated, it is activated normally after the original plugin is gone.
+	 *
+	 * @return void
+	 */
+	function slipstream_cache_stand_down() {
+		global $pagenow;
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		// Only on a screen that displays the notice: not on the command line, background requests, form posts or actions that redirect.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- read-only checks.
+		if (
+			( defined( 'WP_CLI' ) && WP_CLI )
+			|| wp_doing_ajax()
+			|| ! isset( $_SERVER['REQUEST_METHOD'] )
+			|| 'GET' !== $_SERVER['REQUEST_METHOD']
+			|| ! empty( $_GET['action'] )
+			|| in_array( $pagenow, [ 'admin-ajax.php', 'admin-post.php', 'async-upload.php' ], true )
+		) {
+			return;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
+
+		if ( ! function_exists( 'deactivate_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$own     = plugin_basename( dirname( __DIR__, 2 ) . '/slipstream-cache.php' );
+		$network = is_multisite() && is_plugin_active_for_network( $own );
+
+		if ( $network && ! current_user_can( 'manage_network_plugins' ) ) {
+			return;
+		}
+
+		// Silent: the clean-up of a normal deactivation would remove files and rules that the original plugin uses.
+		deactivate_plugins( $own, true, $network );
+
+		// WordPress would otherwise announce "Plugin activated" next to our notice.
+		unset( $_GET['activate'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$GLOBALS['slipstream_cache_stood_down'] = true;
+	}
+}
+
 if ( ! function_exists( 'slipstream_cache_conflict_notice' ) ) {
 	/**
 	 * Displays the notice explaining why Slipstream Cache is not running.
@@ -66,7 +119,40 @@ if ( ! function_exists( 'slipstream_cache_conflict_notice' ) ) {
 		}
 
 		echo '<div class="notice notice-error"><p><strong>Slipstream Cache</strong>: ';
-		echo esc_html__( 'this plugin is not running, because WP Rocket is active on this site. Both plugins share the same internal code and cannot work together. Deactivate WP Rocket to use Slipstream Cache, or deactivate Slipstream Cache to keep using WP Rocket.', 'rocket' );
+
+		if ( ! empty( $GLOBALS['slipstream_cache_stood_down'] ) ) {
+			echo esc_html__( 'this plugin was deactivated, because WP Rocket is active on this site. Both plugins share the same internal code and cannot work together. To use Slipstream Cache, deactivate WP Rocket first, then activate Slipstream Cache.', 'rocket' );
+		} else {
+			echo esc_html__( 'this plugin is not running, because WP Rocket is active on this site. Both plugins share the same internal code and cannot work together. Deactivate WP Rocket to use Slipstream Cache, or deactivate Slipstream Cache to keep using WP Rocket.', 'rocket' );
+		}
+
+		echo '</p></div>';
+	}
+}
+
+if ( ! function_exists( 'slipstream_cache_original_blocked_notice' ) ) {
+	/**
+	 * Explains why WordPress refused to activate the original plugin while Slipstream Cache is active.
+	 *
+	 * WordPress only reports "a fatal error" in that case: the two plugins declare the same functions.
+	 *
+	 * @return void
+	 */
+	function slipstream_cache_original_blocked_notice() {
+		global $pagenow;
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only: decides which notice to display.
+		if ( 'plugins.php' !== $pagenow || empty( $_GET['error'] ) || empty( $_GET['plugin'] ) || ! is_string( $_GET['plugin'] ) ) {
+			return;
+		}
+
+		if ( 'wp-rocket.php' !== basename( sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) ) || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		echo '<div class="notice notice-warning"><p><strong>Slipstream Cache</strong>: ';
+		echo esc_html__( 'WP Rocket cannot be activated while Slipstream Cache is active, because both plugins share the same internal code. To use WP Rocket, deactivate Slipstream Cache first.', 'rocket' );
 		echo '</p></div>';
 	}
 }
