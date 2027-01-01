@@ -13,6 +13,10 @@
  * - links left without an address are removed from the settings screens and
  *   from the notices, because Slipstream Cache has no online help centre.
  *
+ * The header of another plugin is left as it is: the original WP Rocket uses
+ * the same text domain, and it must keep its own name and links on the Plugins
+ * screen when it is installed next to Slipstream Cache.
+ *
  * New file, added for Slipstream Cache on 2027-01-01.
  *
  * @package Slipstream_Cache
@@ -39,6 +43,22 @@ function slipstream_cache_rebrand_text( $text ) {
 }
 
 /**
+ * Tells if WordPress is translating the header (name, description, links) of another plugin.
+ *
+ * @return bool
+ */
+function slipstream_cache_is_other_plugin_header() {
+	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- finds which plugin the header belongs to.
+	foreach ( debug_backtrace( 0, 8 ) as $frame ) {
+		if ( isset( $frame['function'], $frame['args'][0] ) && '_get_plugin_data_markup_translate' === $frame['function'] && is_string( $frame['args'][0] ) ) {
+			return plugin_basename( $frame['args'][0] ) !== plugin_basename( WP_ROCKET_FILE );
+		}
+	}
+
+	return false;
+}
+
+/**
  * Adjusts a translated text of the plugin before it is displayed.
  *
  * @param mixed $translation Translated text.
@@ -62,10 +82,16 @@ function slipstream_cache_filter_translation( $translation, $text = '' ) {
 		&& false === strpos( $translation, ' ' )
 		&& slipstream_cache_is_vendor_host( (string) wp_parse_url( $translation, PHP_URL_HOST ) )
 	) {
-		return '';
+		return slipstream_cache_is_other_plugin_header() ? $translation : '';
 	}
 
-	return slipstream_cache_rebrand_text( $translation );
+	$rebranded = slipstream_cache_rebrand_text( $translation );
+
+	if ( $rebranded !== $translation && slipstream_cache_is_other_plugin_header() ) {
+		return $translation;
+	}
+
+	return $rebranded;
 }
 add_filter( 'gettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
 add_filter( 'gettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
