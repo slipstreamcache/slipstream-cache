@@ -3,7 +3,7 @@
  * Plugin Name: Slipstream Cache
  * Plugin URI: https://github.com/slipstreamcache/slipstream-cache
  * Description: Page caching and performance optimization for WordPress. Based on WP Rocket. Independent project, not affiliated with WP Media.
- * Version: 3.24.5
+ * Version: 3.24.5.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: Slipstream Cache
@@ -53,7 +53,7 @@ add_action( 'admin_notices', 'slipstream_cache_original_blocked_notice' );
 add_action( 'network_admin_notices', 'slipstream_cache_original_blocked_notice' );
 
 // Rocket defines.
-define( 'WP_ROCKET_VERSION',               '3.24.5' );
+define( 'WP_ROCKET_VERSION',               '3.24.5.1' );
 define( 'WP_ROCKET_WP_VERSION',            '5.8' );
 define( 'WP_ROCKET_WP_VERSION_TESTED',     '7.2' );
 define( 'WP_ROCKET_PHP_VERSION',           '7.4' );

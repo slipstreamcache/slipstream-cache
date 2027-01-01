@@ -69,6 +69,8 @@ Then copy the folder to `wp-content/plugins/slipstream-cache/` and activate the 
 
 The plugin does not update itself. New versions are published in this repository.
 
+The version number is the version of WP Rocket that the code is based on, followed by a fourth number for the revisions of Slipstream Cache itself: 3.24.5.1 is the first revision based on WP Rocket 3.24.5.
+
 ## Building assets
 
 Building the admin JS/CSS requires Node.js `^22.18.0 || >=24.11.0`.
