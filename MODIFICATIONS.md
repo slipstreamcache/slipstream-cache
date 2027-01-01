@@ -17,6 +17,7 @@ The exact differences can be listed with `git diff 405ce1941` (the commit of WP 
 - Removed: the licence check and the account, renewal and upgrade screens; the update mechanism of WP Rocket and the rollback; usage tracking (Mixpanel); the support chat and the HelpScout help widget; the advertising for Imagify, BackWPup and the WP Media plugin family; the tutorial videos.
 - Switched off and hidden, because they run on the servers of WP Media: Remove Unused CSS, remote Critical CSS generation, Rocket Insights, RocketCDN, the warm-up of the performance hints and the remote update of the dynamic lists. Their code stays in the tree but is not registered; the addresses of the services are blank, and a guard refuses any request from the plugin to those hosts.
 - Slipstream Cache does not load when WP Rocket is active on the same site.
+- The two plugins use the same settings, cache, configuration files and database tables. That data is kept when Slipstream Cache is deleted while WP Rocket is installed, and when WP Rocket is deleted while Slipstream Cache is active. The README describes the one case in which it is still erased, and how to back up the settings.
 
 ## Added files
 
@@ -27,10 +28,12 @@ The exact differences can be listed with `git diff 405ce1941` (the commit of WP 
 - `inc/Slipstream/NullService.php`: inert stand-in for a removed or switched-off service.
 - `inc/Slipstream/ServiceProvider.php`: registers the stand-ins in the container.
 - `inc/Slipstream/aliases.php`: declares the names of the removed classes as aliases of the stand-ins.
-- `inc/Slipstream/branding.php`: shows the Slipstream Cache name in the texts and removes links without an address.
+- `inc/Slipstream/branding.php`: shows the Slipstream Cache name in the texts, removes links without an address, and leaves the header of other plugins as it is.
 - `inc/Slipstream/cdn.php`: keeps the Content Delivery page for an own CDN only.
-- `inc/Slipstream/guard.php`: detects the original plugin, stands down and explains why.
+- `inc/Slipstream/guard.php`: detects the original plugin (active or only installed), stands down and explains why.
 - `inc/Slipstream/policy.php`: switches off and hides the server-dependent features, and blocks requests to the vendor hosts.
+- `inc/Slipstream/shared-data.php`: keeps the data shared with the original plugin when that plugin is deleted.
+- `tests/Unit/inc/Slipstream/sharedData.php`: tests of the filters that keep the shared data.
 
 ## Modified files
 
@@ -115,7 +118,7 @@ The exact differences can be listed with `git diff 405ce1941` (the commit of WP 
 - `tests/Unit/inc/Engine/Admin/Settings/Page/dismissAddonCard.php`: no tracking event is expected.
 - `tests/Unit/inc/Engine/Admin/Settings/Render/renderSupportViews.php`: the test of the removed support launcher view is dropped.
 - `tests/Unit/inc/Engine/Admin/Settings/Settings/sanitizeCallback.php`: the "Settings saved" notice no longer depends on a licence key.
-- `uninstall.php`: the shared data is kept when the original plugin is active; the support chat clean-up is removed.
+- `uninstall.php`: the shared data is kept when the original plugin is installed, active or not; the support chat clean-up is removed; no error is left at the end of a request that loaded the plugin before uninstalling it.
 - `views/settings/page-sections/tools.php`: the rollback section is removed.
 - `views/settings/page.php`: the logo is replaced; the tutorial and plugin sections are removed.
 - `views/settings/partials/need-help.php`: the help button no longer opens the vendor help centre.
