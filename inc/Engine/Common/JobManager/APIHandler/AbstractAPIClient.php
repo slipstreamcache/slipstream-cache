@@ -10,7 +10,7 @@ abstract class AbstractAPIClient {
 	/**
 	 * API URL.
 	 */
-	const API_URL = 'https://saas.wp-rocket.me/';
+	const API_URL = ''; // Slipstream Cache: the address of the vendor service was removed on 2027-01-01.
 
 	/**
 	 * SaaS "Feature Disabled" contract: submit POSTs are refused with body `error` "Feature Disabled" and an
@@ -79,6 +79,14 @@ abstract class AbstractAPIClient {
 		$api_url = rocket_get_constant( 'WP_ROCKET_SAAS_API_URL', false )
 			? rocket_get_constant( 'WP_ROCKET_SAAS_API_URL', false )
 			: self::API_URL;
+
+		// Slipstream Cache: without an address there is nothing to call, so no request is sent.
+		if ( empty( $api_url ) ) {
+			$this->response_code = 503;
+			$this->error_message = 'No service address is configured.';
+
+			return false;
+		}
 
 		$is_post = 'post' === $type;
 

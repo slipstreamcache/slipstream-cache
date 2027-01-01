@@ -7,7 +7,7 @@ use WP_Error;
  * Class to Interact with the RocketCDN API
  */
 class APIClient {
-	const ROCKETCDN_API = 'https://rocketcdn.me/api/';
+	const ROCKETCDN_API = ''; // Slipstream Cache: the address of the vendor service was removed on 2027-01-01.
 
 	/**
 	 * Option name used as a short-lived lock to guard against firing duplicate,

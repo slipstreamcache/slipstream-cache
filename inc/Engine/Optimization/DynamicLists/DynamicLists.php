@@ -55,126 +55,17 @@ class DynamicLists extends Abstract_Render {
 	}
 
 	/**
-	 * Registers the dynamic lists update route
-	 *
-	 * @return void
-	 */
-	public function register_rest_route() {
-		register_rest_route(
-			self::ROUTE_NAMESPACE,
-			'dynamic_lists/update',
-			[
-				'methods'             => 'PUT',
-				'callback'            => [ $this, 'rest_update_response' ],
-				'permission_callback' => [ $this, 'check_permissions' ],
-			]
-		);
-	}
-	/**
-	 * Checks user's permissions. This is a callback registered to REST route's "permission_callback" parameter.
-	 *
-	 * @return bool true if the user has permission; else false.
-	 */
-	public function check_permissions() {
-		return current_user_can( 'rocket_manage_options' );
-	}
-
-	/**
-	 * Returns the update response
-	 *
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function rest_update_response() {
-		return rest_ensure_response( $this->update_lists_from_remote() );
-	}
-
-	/**
 	 * Updates the lists from remote
 	 *
 	 * @return array
 	 */
 	public function update_lists_from_remote() {
-		if ( $this->user->is_license_expired() ) {
-			return [
-				'success' => false,
-				'data'    => '',
-				'message' => __( 'You need an active license to get the latest version of the lists from our server.', 'rocket' ),
-			];
-		}
-
-		$response     = [];
-		$success      = false;
-		$should_purge = false;
-		$titles       = [
-			'defaultlists'         => __( 'Default Lists', 'rocket' ),
-			'delayjslists'         => __( 'Delay JavaScript Execution Exclusion Lists', 'rocket' ),
-			'incompatible_plugins' => __( 'Incompatible plugins Lists', 'rocket' ),
+		// Slipstream Cache: the lists ship with the plugin and are refreshed from its files when the plugin is updated.
+		return [
+			'success' => false,
+			'data'    => '',
+			'message' => __( 'The lists ship with the plugin and are refreshed when the plugin is updated.', 'rocket' ),
 		];
-
-		foreach ( $this->providers as $provider_id => $provider ) {
-			$result = $provider->api_client->get_exclusions_list( $provider->data_manager->get_lists_hash() );
-
-			if ( empty( $result['code'] ) || empty( $result['body'] ) ) {
-				$response[ $titles[ $provider_id ] ] = [
-					'success' => false,
-					'data'    => '',
-					'message' => __( 'Could not get updated lists from server.', 'rocket' ),
-				];
-				continue;
-			}
-
-			if ( 206 === $result['code'] ) {
-				$response[ $titles[ $provider_id ] ] = [
-					'success' => true,
-					'data'    => '',
-					'message' => __( 'Lists are up to date.', 'rocket' ),
-				];
-				continue;
-			}
-
-			if ( ! $provider->data_manager->save_dynamic_lists( $result['body'] ) ) {
-				$response[ $titles[ $provider_id ] ] = [
-					'success' => false,
-					'data'    => '',
-					'message' => __( 'Could not update lists.', 'rocket' ),
-				];
-				continue;
-			}
-
-			$success = true;
-
-			$response[ $titles[ $provider_id ] ] = [
-				'success' => true,
-				'data'    => '',
-				'message' => __( 'Lists are successfully updated.', 'rocket' ),
-			];
-
-			$should_purge = $should_purge || ( $provider->clear_cache ?? true );
-		}
-
-		if ( $success ) {
-			/**
-			 * Fires after saving all dynamic lists files.
-			 *
-			 * @since 3.12.1
-			 *
-			 * @param bool $should_purge Should purge status based on the updated providers.
-			 */
-			do_action( 'rocket_after_save_dynamic_lists', $should_purge );
-		}
-
-		return $response;
-	}
-
-	/**
-	 * Schedule cron to update dynamic lists weekly.
-	 *
-	 * @return void
-	 */
-	public function schedule_lists_update() {
-		if ( ! wp_next_scheduled( 'rocket_update_dynamic_lists' ) ) {
-			wp_schedule_event( time(), 'weekly', 'rocket_update_dynamic_lists' );
-		}
 	}
 
 	/**
@@ -182,23 +73,6 @@ class DynamicLists extends Abstract_Render {
 	 */
 	public function clear_schedule_lists_update() {
 		wp_clear_scheduled_hook( 'rocket_update_dynamic_lists' );
-	}
-
-	/**
-	 * Displays the dynamic lists update section on tools tab
-	 *
-	 * @return void
-	 */
-	public function display_update_lists_section() {
-		if ( ! current_user_can( 'rocket_manage_options' ) ) {
-			return;
-		}
-
-		$data = [
-			'beacon' => $this->beacon->get_suggest( 'dynamic_lists' ),
-		];
-
-		echo $this->generate( 'settings/dynamic-lists-update', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**

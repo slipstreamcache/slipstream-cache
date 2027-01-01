@@ -5,7 +5,7 @@ namespace WP_Rocket\Engine\CDN\RocketCDN\APIHandler;
 
 use WP_Rocket\Engine\CDN\RocketCDN\APIClient;
 use WP_Rocket\Engine\Common\JobManager\APIHandler\AbstractSafeAPIClient;
-use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 
 /**
  * Class to Interact with the RocketCDN API - website search.

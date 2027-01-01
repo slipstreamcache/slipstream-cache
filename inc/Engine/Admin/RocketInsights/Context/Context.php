@@ -5,9 +5,9 @@ namespace WP_Rocket\Engine\Admin\RocketInsights\Context;
 
 use WP_Rocket\Admin\Options_Data;
 use WP_Rocket\Engine\Common\Context\ContextInterface;
-use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 use WP_Rocket\Engine\Admin\RocketInsights\Database\Queries\RocketInsights as RIQuery;
-use WP_Rocket\Engine\License\API\RemoteSettings;
+use WP_Rocket\Slipstream\NullService as RemoteSettings; // Slipstream Cache: there is no licence.
 
 /**
  * Rocket Insights Context

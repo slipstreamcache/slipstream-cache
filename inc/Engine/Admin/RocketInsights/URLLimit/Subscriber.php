@@ -5,7 +5,7 @@ namespace WP_Rocket\Engine\Admin\RocketInsights\URLLimit;
 
 use WP_Rocket\Engine\Admin\RocketInsights\Context\Context;
 use WP_Rocket\Engine\Admin\RocketInsights\GlobalScore;
-use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 use WP_Rocket\Event_Management\Subscriber_Interface;
 use WP_Rocket\Engine\Admin\RocketInsights\Database\Queries\RocketInsights as Query;
 

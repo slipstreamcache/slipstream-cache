@@ -7,10 +7,10 @@ use WP_Rocket\Engine\CDN\{
 	CdnStateBridge,
 	CNAMEValidator,
 	Context,
-	Drivers\DriverInterface,
-	RocketCDN\Database\Queries\RocketCDN as RocketCDNQuery,
-	RocketCDN\SubscriptionController
+	Drivers\DriverInterface
 };
+use WP_Rocket\Slipstream\NullService as RocketCDNQuery; // Slipstream Cache: RocketCDN is disabled.
+use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Optimization\UrlTrait;
 use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.

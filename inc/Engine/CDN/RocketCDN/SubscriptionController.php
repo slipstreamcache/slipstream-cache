@@ -8,10 +8,8 @@ use WP_Rocket\Engine\CDN\Context;
 use WP_Rocket\Engine\CDN\RocketCDN\APIHandler\CheckStatusAPIClient;
 use WP_Rocket\Engine\CDN\RocketCDN\APIHandler\CreateAPIClient;
 use WP_Rocket\Engine\CDN\RocketCDN\APIHandler\WebsiteSearch;
-use WP_Rocket\Engine\License\API\{
-	User,
-	UserClient
-};
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
+use WP_Rocket\Slipstream\NullService as UserClient; // Slipstream Cache: there is no licence.
 use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 use WP_Rocket\Logger\LoggerAware;
 use WP_Rocket\Logger\LoggerAwareInterface;

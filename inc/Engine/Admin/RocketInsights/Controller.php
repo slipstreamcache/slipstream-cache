@@ -10,7 +10,7 @@ use WP_Rocket\Engine\Admin\RocketInsights\{GlobalScore,
 	Managers\Plan
 };
 use WP_Rocket\Admin\Options_Data;
-use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 use WP_Rocket\Slipstream\NullService as Tracking; // Slipstream Cache: no usage tracking.
 
 class Controller {
@@ -412,7 +412,7 @@ class Controller {
 				// Translators: %1$s = number of pages as a limit, %2$s anchor tag opening, %3$s anchor tag closing.
 					esc_html__( 'Wow, you’ve already added %1$s pages! That\'s the limit for now. Help shape what’s next by %2$ssharing your feedback%3$s.', 'rocket' ),
 					$this->get_rocket_insights_addon_limit(),
-					'<a href="https://wp-rocket.me/rocket-insights-survey/" rel="noopener noreferrer" target="_blank">',
+					'<a href="">',
 					'</a>'
 				),
 				'id'           => 'rocket_insights_survey',

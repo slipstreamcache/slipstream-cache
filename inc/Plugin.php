@@ -9,7 +9,6 @@ use WP_Rocket\Admin\{Options, Options_Data};
 use WP_Rocket\Engine\Admin\API\ServiceProvider as APIServiceProvider;
 use WP_Rocket\Engine\Common\ExtractCSS\ServiceProvider as CommonExtractCSSServiceProvider;
 use WP_Rocket\Engine\Common\Head\ServiceProvider as CommonHeadServiceProvider;
-use WP_Rocket\Engine\Common\JobManager\ServiceProvider as JobManagerServiceProvider;
 use WP_Rocket\Engine\Media\Lazyload\CSS\ServiceProvider as LazyloadCSSServiceProvider;
 use WP_Rocket\Engine\Media\Lazyload\CSS\Admin\ServiceProvider as AdminLazyloadCSSServiceProvider;
 use WP_Rocket\Event_Management\Event_Manager;
@@ -27,9 +26,7 @@ use WP_Rocket\Engine\Admin\ServiceProvider as EngineAdminServiceProvider;
 use WP_Rocket\Engine\Admin\Settings\ServiceProvider as SettingsServiceProvider;
 use WP_Rocket\Engine\Cache\ServiceProvider as CacheServiceProvider;
 use WP_Rocket\Engine\Capabilities\ServiceProvider as CapabilitiesServiceProvider;
-use WP_Rocket\Engine\CDN\RocketCDN\ServiceProvider as RocketCDNServiceProvider;
 use WP_Rocket\Engine\CDN\ServiceProvider as CDNServiceProvider;
-use WP_Rocket\Engine\CriticalPath\ServiceProvider as CriticalPathServiceProvider;
 use WP_Rocket\Engine\HealthCheck\ServiceProvider as HealthCheckServiceProvider;
 use WP_Rocket\Engine\Heartbeat\ServiceProvider as HeartbeatServiceProvider;
 use WP_Rocket\Engine\Media\ServiceProvider as MediaServiceProvider;
@@ -38,12 +35,10 @@ use WP_Rocket\Engine\Optimization\AdminServiceProvider as OptimizationAdminServi
 use WP_Rocket\Engine\Optimization\DeferJS\ServiceProvider as DeferJSServiceProvider;
 use WP_Rocket\Engine\Optimization\DelayJS\ServiceProvider as DelayJSServiceProvider;
 use WP_Rocket\Engine\Optimization\DynamicLists\ServiceProvider as DynamicListsServiceProvider;
-use WP_Rocket\Engine\Optimization\RUCSS\ServiceProvider as RUCSSServiceProvider;
 use WP_Rocket\Engine\Optimization\ServiceProvider as OptimizationServiceProvider;
 use WP_Rocket\Engine\Plugin\ServiceProvider as PluginServiceProvider;
 use WP_Rocket\Engine\Preload\Links\ServiceProvider as PreloadLinksServiceProvider;
 use WP_Rocket\Engine\Preload\ServiceProvider as PreloadServiceProvider;
-use WP_Rocket\Engine\Saas\ServiceProvider as SaasAdminServiceProvider;
 use WP_Rocket\ServiceProvider\Common_Subscribers;
 use WP_Rocket\ServiceProvider\Options as OptionsServiceProvider;
 use WP_Rocket\ThirdParty\Hostings\ServiceProvider as HostingsServiceProvider;
@@ -58,7 +53,6 @@ use WP_Rocket\Engine\Optimization\LazyRenderContent\ServiceProvider as LRCServic
 use WP_Rocket\Engine\Media\Fonts\ServiceProvider as MediaFontsServiceProvider;
 use WP_Rocket\Engine\Media\PreloadFonts\ServiceProvider as PreloadFontsServiceProvider;
 use WP_Rocket\Engine\Media\PreconnectExternalDomains\ServiceProvider as PreconnectExternalDomainsServiceProvider;
-use WP_Rocket\Engine\Admin\RocketInsights\ServiceProvider as RocketInsightsServiceProvider;
 use WP_Rocket\Engine\Abilities\ServiceProvider as AbilitiesServiceProvider;
 use WP_Rocket\Slipstream\ServiceProvider as SlipstreamServiceProvider;
 
@@ -156,9 +150,7 @@ class Plugin {
 
 		$this->container->addServiceProvider( new AdminDatabaseServiceProvider() );
 		$this->container->addServiceProvider( new BeaconServiceProvider() );
-		$this->container->addServiceProvider( new RocketCDNServiceProvider() );
 		$this->container->addServiceProvider( new CacheServiceProvider() );
-		$this->container->addServiceProvider( new CriticalPathServiceProvider() );
 		$this->container->addServiceProvider( new HealthCheckServiceProvider() );
 		$this->container->addServiceProvider( new MediaServiceProvider() );
 		$this->container->addServiceProvider( new DeferJSServiceProvider() );
@@ -208,16 +200,11 @@ class Plugin {
 		$this->container->addServiceProvider( new OptimizationAdminServiceProvider() );
 		$this->container->addServiceProvider( new DomainChangeServiceProvider() );
 		$this->container->addServiceProvider( new AdminLazyloadCSSServiceProvider() );
-		$this->container->addServiceProvider( new RocketInsightsServiceProvider() );
 
 		$subscribers = [
 			'settings_page_subscriber',
 			'deactivation_intent_subscriber',
 			'hummingbird_subscriber',
-			'rocketcdn_admin_subscriber',
-			'rocketcdn_notices_subscriber',
-			'rocketcdn_data_manager_subscriber',
-			'critical_css_admin_subscriber',
 			'health_check',
 			'minify_css_admin_subscriber',
 			'admin_cache_subscriber',
@@ -235,8 +222,6 @@ class Plugin {
 			'preconnect_external_domains_admin_subscriber',
 			'media_fonts_admin_subscriber',
 			'preload_fonts_admin_subscriber',
-			'ri_subscriber',
-			'ri_settings_subscriber',
 		];
 
 		return $subscribers;
@@ -292,7 +277,6 @@ class Plugin {
 		$this->container->addServiceProvider( new PluginServiceProvider() );
 		$this->container->addServiceProvider( new DynamicListsServiceProvider() );
 		$this->container->addServiceProvider( new DelayJSServiceProvider() );
-		$this->container->addServiceProvider( new RUCSSServiceProvider() );
 		$this->container->addServiceProvider( new HeartbeatServiceProvider() );
 		$this->container->addServiceProvider( new ThemesServiceProvider() );
 		$this->container->addServiceProvider( new APIServiceProvider() );
@@ -301,15 +285,12 @@ class Plugin {
 		$this->container->addServiceProvider( new LazyloadCSSServiceProvider() );
 		$this->container->addServiceProvider( new DebugServiceProvider() );
 		$this->container->addServiceProvider( new ATFServiceProvider() );
-		$this->container->addServiceProvider( new JobManagerServiceProvider() );
-		$this->container->addServiceProvider( new SaasAdminServiceProvider() );
 		$this->container->addServiceProvider( new PerformanceHintsServiceProvider() );
 		$this->container->addServiceProvider( new LRCServiceProvider() );
 		$this->container->addServiceProvider( new MediaFontsServiceProvider() );
 		$this->container->addServiceProvider( new PreloadFontsServiceProvider() );
 		$this->container->addServiceProvider( new ThirdPartyServiceProvider() );
 		$this->container->addServiceProvider( new PreconnectExternalDomainsServiceProvider() );
-		$this->container->addServiceProvider( new RocketInsightsServiceProvider() );
 		$this->container->addServiceProvider( new AdminBarServiceProvider() );
 
 		$common_subscribers = [
@@ -318,8 +299,6 @@ class Plugin {
 			'cdn_admin_subscriber',
 			'cdn_state_bridge',
 			'cdn_render_subscriber',
-			'rocketcdn_frontend_subscriber',
-			'critical_css_subscriber',
 			'sucuri_subscriber',
 			'common_extractcss_subscriber',
 			'common_head_subscriber',
@@ -330,15 +309,10 @@ class Plugin {
 			'options_backup_subscriber',
 			'capabilities_subscriber',
 			'varnish_subscriber',
-			'rocketcdn_rest_subscriber',
 			'detect_missing_tags_subscriber',
 			'purge_actions_subscriber',
 			'user_cache_key_subscriber',
-			'rest_cpcss_subscriber',
 			'delay_js_admin_subscriber',
-			'rucss_admin_subscriber',
-			'rucss_option_subscriber',
-			'rucss_frontend_subscriber',
 			'preload_subscriber',
 			'preload_front_subscriber',
 			'preload_links_admin_subscriber',
@@ -352,15 +326,11 @@ class Plugin {
 			'cache_config',
 			'admin_api_subscriber',
 			'lazyload_css_subscriber',
-			'cron_subscriber',
 			'debug_subscriber',
-			'rucss_cron_subscriber',
-			'saas_admin_subscriber',
 			'atf_subscriber',
 			'performance_hints_ajax_subscriber',
 			'performance_hints_frontend_subscriber',
 			'performance_hints_cron_subscriber',
-			'performance_hints_warmup_subscriber',
 			'performance_hints_admin_subscriber',
 			'lrc_frontend_subscriber',
 			'taxonomy_subscriber',
@@ -370,12 +340,6 @@ class Plugin {
 			'preload_fonts_frontend_subscriber',
 			'preload_fonts_admin_subscriber',
 			'preconnect_frontend_subscriber',
-			'ri_subscriber',
-			'ri_url_limit_subscriber',
-			'ri_post_listing_subscriber',
-			'ri_global_metrics_subscriber',
-			'ri_recommendations_subscriber',
-			'ri_recommendations_settings_subscriber',
 			'post_subscriber',
 			'logger_subscriber',
 		];
@@ -421,7 +385,6 @@ class Plugin {
 
 		$subscribers = [
 			'abilities_subscriber',
-			'ri_abilities_subscriber',
 			'cache_abilities_subscriber',
 			'preload_abilities_subscriber',
 			'abilities_cli_subscriber',

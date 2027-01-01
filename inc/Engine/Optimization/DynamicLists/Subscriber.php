@@ -29,12 +29,8 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public static function get_subscribed_events() {
 		return [
-			'rest_api_init'                                => 'register_rest_route',
-			'rocket_localize_admin_script'                 => [ 'add_dynamic_lists_script', 11 ],
-			'init'                                         => 'schedule_lists_update',
-			'rocket_update_dynamic_lists'                  => 'update_lists',
+			'init'                                         => 'clear_schedule_lists_update', // Slipstream Cache: the weekly download is gone; remove its leftover event.
 			'rocket_deactivation'                          => 'clear_schedule_lists_update',
-			'rocket_settings_tools_content'                => 'display_update_lists_section',
 			'rocket_cache_ignored_parameters'              => 'add_cache_ignored_parameters',
 			'rocket_minify_excluded_external_js'           => 'add_minify_excluded_external_js',
 			'rocket_move_after_combine_js'                 => 'add_move_after_combine_js',
@@ -46,39 +42,9 @@ class Subscriber implements Subscriber_Interface {
 			'rocket_lrc_exclusions'                        => 'add_lrc_exclusions',
 			'rocket_mixpanel_tracked_options'              => 'add_mixpanel_tracked_options',
 			'wp_rocket_upgrade'                            => 'update_lists_from_files',
-			'rocket_before_rollback'                       => 'maybe_update_lists',
 			'rocket_exclude_locally_host_fonts'            => 'add_media_fonts_exclusions',
 			'rocket_insights_add_homepage_expiry_interval' => 'add_rocket_insights_add_homepage_expiry_interval',
 		];
-	}
-
-	/**
-	 * Registers the REST dynamic lists update route
-	 *
-	 * @return void
-	 */
-	public function register_rest_route() {
-		$this->dynamic_lists->register_rest_route();
-	}
-
-	/**
-	 * Add REST data to our localize script data.
-	 *
-	 * @param array $data Localize script data.
-	 * @return array
-	 */
-	public function add_dynamic_lists_script( $data ) {
-		$data['rest_url']   = rest_url( 'wp-rocket/v1/dynamic_lists/update/?_locale=user' );
-		$data['rest_nonce'] = wp_create_nonce( 'wp_rest' );
-
-		return $data;
-	}
-
-	/**
-	 * Scheduling the dynamic lists update cron event.
-	 */
-	public function schedule_lists_update() {
-		$this->dynamic_lists->schedule_lists_update();
 	}
 
 	/**
@@ -88,24 +54,6 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public function clear_schedule_lists_update() {
 		$this->dynamic_lists->clear_schedule_lists_update();
-	}
-
-	/**
-	 * Update dynamic lists from API.
-	 *
-	 * * @return void
-	 */
-	public function update_lists() {
-		$this->dynamic_lists->update_lists_from_remote();
-	}
-
-	/**
-	 * Displays the dynamic lists update section on tools tab
-	 *
-	 * @return void
-	 */
-	public function display_update_lists_section() {
-		$this->dynamic_lists->display_update_lists_section();
 	}
 
 	/**
@@ -215,19 +163,6 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public function update_lists_from_files() {
 		$this->dynamic_lists->update_lists_from_files();
-	}
-
-	/**
-	 * Update dynamic lists during rollback to versions < 3.18.
-	 *
-	 * @return void
-	 */
-	public function maybe_update_lists(): void {
-		if ( version_compare( rocket_get_constant( 'WP_ROCKET_LASTVERSION' ), '3.18', '>=' ) ) {
-			return;
-		}
-
-		$this->dynamic_lists->update_lists_from_remote();
 	}
 
 	/**

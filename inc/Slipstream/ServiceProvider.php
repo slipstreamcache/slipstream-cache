@@ -19,6 +19,13 @@ class ServiceProvider extends AbstractServiceProvider {
 	protected $provides = [
 		// Licence (removed).
 		'user',
+		// RocketCDN (disabled): the CDN module still asks for its subscription state and page list.
+		'rocketcdn_subscription_controller',
+		'rocketcdn_query',
+		// Rocket Insights (disabled): the settings page still asks whether it is allowed.
+		'ri_context',
+		// Remove Unused CSS (disabled): the Divi compatibility still asks for its controller.
+		'rucss_used_css_controller',
 	];
 
 	/**

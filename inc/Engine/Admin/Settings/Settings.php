@@ -124,6 +124,12 @@ class Settings {
 			 * @param array    $input    Array of sanitized values after being submitted by the form.
 			 */
 			$args = apply_filters( 'rocket_before_add_field_to_settings', $args );
+
+			// Slipstream Cache: a filter can drop a field by returning an empty value.
+			if ( empty( $args ) ) {
+				continue;
+			}
+
 			$this->settings[ $page ]['sections'][ $section ]['fields'][ $id ] = $args;
 		}
 	}

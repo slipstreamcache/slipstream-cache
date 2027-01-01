@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace WP_Rocket\Engine\CDN\Drivers;
 
-use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN;
+use WP_Rocket\Slipstream\NullService as RocketCDN; // Slipstream Cache: RocketCDN is disabled.
 
 class RocketCDNFree implements DriverInterface {
 

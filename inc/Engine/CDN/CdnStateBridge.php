@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace WP_Rocket\Engine\CDN;
 
 use WP_Rocket\Admin\Options;
-use WP_Rocket\Engine\CDN\RocketCDN\SubscriptionController;
+use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Event_Management\Subscriber_Interface;
 

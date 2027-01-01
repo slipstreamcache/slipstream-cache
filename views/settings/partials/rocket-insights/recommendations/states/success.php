@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 			</a>
 		</li>
 		<li>
-			<a href="<?php echo esc_url( 'https://docs.wp-rocket.me/article/1876-rocket-insights?utm_source=wp_plugin&utm_medium=wp_rocket' ); ?>" class="wpr-recommendations__success-link" target="_blank" rel="noopener noreferrer">
+			<a href="<?php echo esc_url( '' ); ?>" class="wpr-recommendations__success-link" target="_blank" rel="noopener noreferrer">
 				<?php esc_html_e( 'Read our documentation', 'rocket' ); ?>
 			</a>
 		</li>

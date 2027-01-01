@@ -101,6 +101,9 @@ if ( ! defined( 'WP_ROCKET_LASTVERSION' ) ) {
 	define( 'WP_ROCKET_LASTVERSION', '3.23.5.1' );
 }
 
+// Slipstream Cache: features switched off and guard against calls to the vendor servers.
+require WP_ROCKET_INC_PATH . 'Slipstream/policy.php';
+
 require WP_ROCKET_INC_PATH . 'compat.php';
 require WP_ROCKET_INC_PATH . 'classes/class-wp-rocket-requirements-check.php';
 

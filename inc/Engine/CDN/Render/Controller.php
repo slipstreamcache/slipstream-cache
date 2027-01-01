@@ -8,10 +8,10 @@ use WP_Rocket\Engine\CDN\Cache;
 use WP_Rocket\Engine\CDN\Context;
 use WP_Rocket\Admin\Options;
 use WP_Rocket\Admin\Options_Data;
-use WP_Rocket\Engine\CDN\RocketCDN\SubscriptionController;
+use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
-use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN as RocketCDNQuery;
+use WP_Rocket\Slipstream\NullService as RocketCDNQuery; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 

@@ -10,7 +10,7 @@ class APIClient {
 	/**
 	 * Constant url for Critical Path API job.
 	 */
-	const API_URL = 'https://cpcss.wp-rocket.me/api/job/';
+	const API_URL = ''; // Slipstream Cache: the address of the vendor service was removed on 2027-01-01.
 
 	/**
 	 * Sends a generation request to the Critical Path API.

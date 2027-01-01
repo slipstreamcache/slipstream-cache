@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace WP_Rocket\Engine\CDN;
 
-use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN;
+use WP_Rocket\Slipstream\NullService as RocketCDN; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Engine\Common\Utils;
 
 class Cache {

@@ -244,7 +244,7 @@ class Notices {
 		// translators: %1$s = plugin name, %2$s = opening anchor tag, %3$s = closing anchor tag.
 			"%1\$s: <p>$main_message</p>%2\$s$cta_message%3\$s",
 			'<strong>WP Rocket</strong>',
-			'<a href="https://wp-rocket.me/?add-to-cart=191&coupon_code=iamnotapirate10" class="button button-primary" rel="noopener noreferrer" target="_blank">',
+			'<a href="" class="button button-primary">',
 			'</a>'
 		);
 
