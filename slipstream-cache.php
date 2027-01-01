@@ -105,6 +105,7 @@ if ( ! defined( 'WP_ROCKET_LASTVERSION' ) ) {
 require_once WP_ROCKET_INC_PATH . 'Slipstream/aliases.php';
 require WP_ROCKET_INC_PATH . 'Slipstream/policy.php';
 require WP_ROCKET_INC_PATH . 'Slipstream/branding.php';
+require WP_ROCKET_INC_PATH . 'Slipstream/cdn.php';
 
 require WP_ROCKET_INC_PATH . 'compat.php';
 require WP_ROCKET_INC_PATH . 'classes/class-wp-rocket-requirements-check.php';
