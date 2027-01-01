@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the vendor origin address, the tracking code and the plugin install modal are removed.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 defined( 'ABSPATH' ) || exit;
 

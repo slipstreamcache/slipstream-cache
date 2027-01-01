@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the address of the vendor service was removed; the lists are never downloaded.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 declare(strict_types=1);
 
 namespace WP_Rocket\Engine\Optimization\DynamicLists;

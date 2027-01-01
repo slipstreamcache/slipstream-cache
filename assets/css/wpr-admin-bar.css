@@ -1,3 +1,4 @@
+/* Modified for Slipstream Cache on 2027-01-01: the admin bar icon is the Slipstream Cache icon. Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md. */
 /* Icon-only plugin admin bar item on mobile, where core hides non-whitelisted items. */
 @media screen and (max-width: 782px) {
 	#wpadminbar li#wp-admin-bar-wp-rocket {

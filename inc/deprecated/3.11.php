@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: rocket_rollback() is removed.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 /**
  * Add Yoast SEO sitemap option to WP Rocket default options

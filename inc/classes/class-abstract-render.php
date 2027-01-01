@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: links left without an address are removed from the rendered templates.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 namespace WP_Rocket;
 
 use WP_Rocket\Interfaces\Render_Interface;

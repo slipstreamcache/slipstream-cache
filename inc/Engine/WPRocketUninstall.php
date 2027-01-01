@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the clean-up of the support chat was removed together with the chat.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 use WP_Rocket\Dependencies\BerlinDB\Database\Table;
 use WP_Rocket\Engine\Optimization\RUCSS\Database\Tables\UsedCSS;

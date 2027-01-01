@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the support and FAQ links, the analytics opt-in handlers and the update row are removed; the Docs link points to the project page.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the updater, plugin information and renewal notice services are removed.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 declare(strict_types=1);
 
 namespace WP_Rocket\Engine\Plugin;

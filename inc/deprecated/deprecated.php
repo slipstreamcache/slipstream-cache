@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the deprecated support ticket and HelpScout search handlers are removed.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 use WP_Rocket\Dependencies\Minify;
 
 defined( 'ABSPATH' ) || exit;

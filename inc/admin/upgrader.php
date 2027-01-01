@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: no licence check when the plugin is upgraded.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 use WP_Rocket\Logger\Logger;
 
 defined( 'ABSPATH' ) || exit;

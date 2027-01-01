@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the expected markup has no "Need Help?" button.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 $no_help = [ 'wpr-infoAction--help', 'Need Help?', 'data-wap-prompt', 'exclude-cdn-help-js', 'data-rocketcdn-url', 'data-other-cdn-url' ];
 $title   = '>Section title</h3>';

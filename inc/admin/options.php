@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the analytics opt-in handling is removed; error messages pass through the link clean-up.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 defined( 'ABSPATH' ) || exit;
 

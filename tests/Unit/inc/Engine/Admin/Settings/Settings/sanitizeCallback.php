@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the "Settings saved" notice no longer depends on a licence key.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 namespace WP_Rocket\Tests\Unit\inc\Engine\Admin\Settings\Settings;
 

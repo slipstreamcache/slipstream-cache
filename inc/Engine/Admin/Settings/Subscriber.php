@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the plugin family, Imagify, tutorial, help link, support and customer data hooks are removed.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 namespace WP_Rocket\Engine\Admin\Settings;
 
 use WP_Rocket\Engine\Tracking\TrackingTrait;

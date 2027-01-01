@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the HelpScout help widget and its data are removed; the class only answers help lookups with empty values.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 namespace WP_Rocket\Engine\Admin\Beacon;
 

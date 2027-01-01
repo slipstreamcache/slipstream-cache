@@ -1,3 +1,5 @@
+# Modified for Slipstream Cache on 2027-01-01: the LICENSE file is included in release archives.
+# Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
 // directories
 .claude export-ignore
 bin export-ignore

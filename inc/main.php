@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the plugin name is Slipstream Cache; the internal slug is kept; removed files are no longer loaded.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 
 use WP_Rocket\Addon\Cloudflare\Cloudflare;
 use WP_Rocket\Engine\Container\IndexedDefinitionAggregate;

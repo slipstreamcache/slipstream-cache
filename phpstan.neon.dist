@@ -1,3 +1,5 @@
+# Modified for Slipstream Cache on 2027-01-01: the main file is slipstream-cache.php.
+# Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
 includes:
 	- phar://phpstan.phar/conf/bleedingEdge.neon
 	- phpstan-baseline.neon
