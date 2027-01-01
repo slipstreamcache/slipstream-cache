@@ -1,10 +1,21 @@
 <?php
 /*
- * Modified for Slipstream Cache on 2027-01-01: the shared data is kept when the original plugin is installed, active or not; the support chat clean-up is removed.
+ * Modified for Slipstream Cache on 2027-01-01: the shared data is kept when the original plugin is installed, active or not; the support chat clean-up is removed; no error is left at the end of a request that loaded the plugin before uninstalling it.
  * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+/*
+ * When Slipstream Cache was loaded in this request and is uninstalled in it (the WP-CLI option --deactivate),
+ * its copy of Action Scheduler must not run at the end of the request: the plugin files are gone by then.
+ */
+if (
+	class_exists( 'ActionScheduler_QueueRunner', false )
+	&& 0 === strpos( wp_normalize_path( (string) ( new ReflectionClass( 'ActionScheduler_QueueRunner' ) )->getFileName() ), wp_normalize_path( __DIR__ ) . '/' )
+) {
+	remove_action( 'shutdown', [ ActionScheduler_QueueRunner::instance(), 'maybe_dispatch_async_request' ] );
+}
 
 /*
  * Slipstream Cache shares its options, cache folders, configuration files and database tables with WP Rocket.
