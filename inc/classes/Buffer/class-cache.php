@@ -531,7 +531,7 @@ class Cache extends Abstract_Buffer {
 	private function get_rocket_footprint( $time = '' ) {
 		$footprint = defined( 'WP_ROCKET_WHITE_LABEL_FOOTPRINT' ) ?
 						"\n" . '<!-- Cached for great performance' :
-						"\n" . '<!-- This website is like a Rocket, isn\'t it? Performance optimized by ' . WP_ROCKET_PLUGIN_NAME . '. Learn more: https://wp-rocket.me';
+						"\n" . '<!-- Performance optimized by ' . WP_ROCKET_PLUGIN_NAME; // Slipstream Cache: no slogan and no link to the vendor.
 		if ( ! empty( $time ) ) {
 			$footprint .= ' - Debug: cached@' . $time;
 		}

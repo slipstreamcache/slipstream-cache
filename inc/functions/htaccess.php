@@ -645,7 +645,7 @@ function get_rocket_htaccess_files_match() { // phpcs:ignore WordPress.NamingCon
 	$rules = '<IfModule mod_alias.c>' . PHP_EOL;
 		$rules .= '<FilesMatch "\.(html|htm|rtf|rtx|txt|xsd|xsl|xml)$">' . PHP_EOL;
 			$rules .= '<IfModule mod_headers.c>' . PHP_EOL;
-				 $rules .= 'Header set X-Powered-By "WP Rocket/' . WP_ROCKET_VERSION . '"' . PHP_EOL;
+				 $rules .= 'Header set X-Powered-By "' . WP_ROCKET_PLUGIN_NAME . '/' . WP_ROCKET_VERSION . '"' . PHP_EOL; // Slipstream Cache: own name.
 				 $rules .= 'Header unset Pragma' . PHP_EOL;
 				 $rules .= 'Header append Cache-Control "public"' . PHP_EOL;
 				 $rules .= 'Header unset Last-Modified' . PHP_EOL;

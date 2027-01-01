@@ -170,7 +170,7 @@ function rocket_pre_main_option( $newvalue, $oldvalue ) {
 		$rocket_settings_errors[] = [
 			'setting' => 'general',
 			'code'    => 'invalid_patterns',
-			'message' => __( 'WP Rocket: ', 'rocket' ) . $error_message,
+			'message' => __( 'WP Rocket: ', 'rocket' ) . ( function_exists( 'slipstream_cache_clean_markup' ) ? slipstream_cache_clean_markup( $error_message ) : $error_message ),
 			'type'    => 'error',
 		];
 	}

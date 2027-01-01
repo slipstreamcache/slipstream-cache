@@ -132,7 +132,7 @@ class Page extends Abstract_Render {
 		$args = array_merge(
 			[
 				'slug'       => 'wprocket',
-				'title'      => 'WP Rocket',
+				'title'      => 'Slipstream Cache',
 				'capability' => 'rocket_manage_options',
 			],
 			$args

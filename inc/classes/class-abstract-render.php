@@ -52,7 +52,10 @@ abstract class Abstract_Render implements Render_Interface {
 
 		include $template_path;
 
-		return trim( ob_get_clean() );
+		$html = trim( ob_get_clean() );
+
+		// Slipstream Cache: the help links left without an address are removed.
+		return function_exists( 'slipstream_cache_clean_markup' ) ? slipstream_cache_clean_markup( $html ) : $html;
 	}
 
 	/**

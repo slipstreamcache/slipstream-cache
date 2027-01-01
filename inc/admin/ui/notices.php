@@ -528,6 +528,11 @@ function rocket_notice_html( $args ) {
 
 	$args = wp_parse_args( $args, $defaults );
 
+	// Slipstream Cache: product name and links without an address in the notice text.
+	if ( function_exists( 'slipstream_cache_notice_text' ) ) {
+		$args['message'] = slipstream_cache_notice_text( $args['message'] );
+	}
+
 	switch ( $args['action'] ) {
 		case 'clear_cache':
 			$args['action'] = '<a class="wp-core-ui button" href="' . wp_nonce_url( admin_url( 'admin-post.php?action=purge_cache&type=all' ), 'purge_cache_all' ) . '">' . __( 'Clear cache', 'rocket' ) . '</a>';

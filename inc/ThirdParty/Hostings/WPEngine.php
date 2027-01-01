@@ -81,7 +81,7 @@ class WPEngine extends AbstractNoCacheHost {
 
 		$footprint  = rocket_get_constant( 'WP_ROCKET_WHITE_LABEL_FOOTPRINT' )
 			? "\n" . '<!-- Optimized for great performance'
-			: "\n" . '<!-- This website is like a Rocket, isn\'t it? Performance optimized by ' . rocket_get_constant( 'WP_ROCKET_PLUGIN_NAME' ) . '. Learn more: https://wp-rocket.me';
+			: "\n" . '<!-- Performance optimized by ' . rocket_get_constant( 'WP_ROCKET_PLUGIN_NAME' ); // Slipstream Cache: no slogan and no link to the vendor.
 		$footprint .= ' -->';
 
 		return $buffer . $footprint;
