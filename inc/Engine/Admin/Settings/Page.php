@@ -3,12 +3,14 @@ namespace WP_Rocket\Engine\Admin\Settings;
 
 use WP_Rocket\Engine\Admin\Database\Optimization;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
+use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Engine\License\API\UserClient;
 use WP_Rocket\Engine\Optimization\DelayJS\Admin\SiteList;
 use WP_Rocket\Engine\Optimization\DelayJS\Admin\Settings as DelayJSSettings;
-use WP_Rocket\Slipstream\NullService as Context; // Slipstream Cache: Rocket Insights is disabled.
+use WP_Rocket\Engine\Admin\RocketInsights\Context\Context;
 use WP_Rocket\Abstract_Render;
 use WP_Rocket\Admin\Options_Data;
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 
 /**
  * Registers the admin page and WP Rocket settings.
@@ -83,6 +85,13 @@ class Page extends Abstract_Render {
 	private $optimize;
 
 	/**
+	 * User client instance.
+	 *
+	 * @var UserClient
+	 */
+	private $user_client;
+
+	/**
 	 * Delay JS Site List controller.
 	 *
 	 * @var SiteList
@@ -104,6 +113,13 @@ class Page extends Abstract_Render {
 	private $ri_context;
 
 	/**
+	 * Shared user instance
+	 *
+	 * @var User
+	 */
+	private $shared_user;
+
+	/**
 	 * Creates an instance of the Page object.
 	 *
 	 * @param array        $args        Array of required arguments to add the admin page.
@@ -111,10 +127,12 @@ class Page extends Abstract_Render {
 	 * @param Render       $render      Render instance.
 	 * @param Beacon       $beacon      Beacon instance.
 	 * @param Optimization $optimize    Database optimization instance.
+	 * @param UserClient   $user_client User client instance.
 	 * @param SiteList     $delayjs_sitelist User client instance.
 	 * @param string       $template_path Path to views.
 	 * @param Options_Data $options       WP Rocket options instance.
 	 * @param Context      $ri_context   Rocket Insights context instance.
+	 * @param User         $shared_user  Shared user instance.
 	 * @since 3.0
 	 */
 	public function __construct(
@@ -123,10 +141,12 @@ class Page extends Abstract_Render {
 		Render $render,
 		Beacon $beacon,
 		Optimization $optimize,
+		UserClient $user_client,
 		SiteList $delayjs_sitelist,
 		$template_path,
 		Options_Data $options,
-		Context $ri_context
+		$ri_context,
+		User $shared_user
 	) {
 		parent::__construct( $template_path );
 		$args = array_merge(
@@ -145,9 +165,11 @@ class Page extends Abstract_Render {
 		$this->render           = $render;
 		$this->beacon           = $beacon;
 		$this->optimize         = $optimize;
+		$this->user_client      = $user_client;
 		$this->delayjs_sitelist = $delayjs_sitelist;
 		$this->options          = $options;
 		$this->ri_context       = $ri_context;
+		$this->shared_user      = $shared_user;
 	}
 
 	/**

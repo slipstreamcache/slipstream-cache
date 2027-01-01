@@ -17,7 +17,7 @@ use WP_Rocket\Engine\Common\{
 	JobManager\Queue\Queue,
 	Utils
 };
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 use WP_Rocket\Logger\Logger;
 
 class AddPageInsights implements AbilitiesInterface {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace WP_Rocket\Engine\Admin\RocketInsights\Settings;
 
 use WP_Rocket\Abstract_Render;
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\License\API\User;
 use WP_Rocket\Engine\Admin\RocketInsights\Context\Context;
 
 class Controller extends Abstract_Render {

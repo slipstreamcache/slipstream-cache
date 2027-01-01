@@ -101,7 +101,8 @@ if ( ! defined( 'WP_ROCKET_LASTVERSION' ) ) {
 	define( 'WP_ROCKET_LASTVERSION', '3.23.5.1' );
 }
 
-// Slipstream Cache: features switched off and guard against calls to the vendor servers.
+// Slipstream Cache: names of the removed classes, features switched off and guard against calls to the vendor servers.
+require_once WP_ROCKET_INC_PATH . 'Slipstream/aliases.php';
 require WP_ROCKET_INC_PATH . 'Slipstream/policy.php';
 require WP_ROCKET_INC_PATH . 'Slipstream/branding.php';
 

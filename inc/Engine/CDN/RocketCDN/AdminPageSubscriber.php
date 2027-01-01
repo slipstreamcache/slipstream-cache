@@ -3,8 +3,8 @@
 namespace WP_Rocket\Engine\CDN\RocketCDN;
 
 use WP_Rocket\Abstract_Render;
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
-use WP_Rocket\Slipstream\NullService as UserClient; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Engine\License\API\UserClient;
 use WP_Rocket\Event_Management\Subscriber_Interface;
 
 /**

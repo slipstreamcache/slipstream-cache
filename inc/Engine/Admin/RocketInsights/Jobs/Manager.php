@@ -10,7 +10,7 @@ use WP_Rocket\Engine\Common\Context\ContextInterface;
 use WP_Rocket\Engine\Admin\RocketInsights\Managers\Plan;
 use WP_Rocket\Engine\Common\JobManager\Managers\AbstractManager;
 use WP_Rocket\Engine\Common\JobManager\Managers\ManagerInterface;
-use WP_Rocket\Slipstream\NullService as ChannelDetector; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\ChannelDetector;
 
 /**
  * Rocket Insights Jobs Manager

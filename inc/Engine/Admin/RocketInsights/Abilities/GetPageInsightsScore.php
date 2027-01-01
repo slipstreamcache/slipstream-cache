@@ -7,7 +7,7 @@ use WP_Rocket\Engine\Abilities\AbilitiesInterface;
 use WP_Rocket\Engine\Abilities\NormalizeUrlTrait;
 use WP_Rocket\Engine\Admin\RocketInsights\Database\Queries\RocketInsights as Query;
 use WP_Rocket\Engine\Admin\RocketInsights\Managers\Plan;
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 
 class GetPageInsightsScore implements AbilitiesInterface {
 	use NormalizeUrlTrait;

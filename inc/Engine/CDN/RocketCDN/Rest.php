@@ -19,7 +19,7 @@ use WP_Rocket\Engine\Common\{
 	Utils,
 	Page\PageHandlerTrait
 };
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 
 /**
  * REST API controller for RocketCDN free-tier page management.

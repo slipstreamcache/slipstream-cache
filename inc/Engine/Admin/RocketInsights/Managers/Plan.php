@@ -5,9 +5,9 @@ namespace WP_Rocket\Engine\Admin\RocketInsights\Managers;
 
 use WP_Rocket\Admin\Options;
 use WP_Rocket\Engine\Admin\RocketInsights\Context\Context;
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
-use WP_Rocket\Slipstream\NullService as UserClient; // Slipstream Cache: there is no licence.
-use WP_Rocket\Slipstream\NullService as RemoteSettingsClient; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Engine\License\API\UserClient;
+use WP_Rocket\Engine\License\API\RemoteSettingsClient;
 
 class Plan {
 	/**

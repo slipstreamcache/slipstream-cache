@@ -104,7 +104,10 @@
 		],
 		"psr-4": {
 			"WP_Rocket\\": "inc/"
-		}
+		},
+		"files": [
+			"inc/Slipstream/aliases.php"
+		]
 	},
 	"autoload-dev": {
 		"psr-4": {

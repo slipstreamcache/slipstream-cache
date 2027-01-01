@@ -17,8 +17,9 @@ class ServiceProvider extends AbstractServiceProvider {
 	 * @var array
 	 */
 	protected $provides = [
-		// Licence (removed).
+		// Licence and account (removed).
 		'user',
+		'user_client',
 		// RocketCDN (disabled): the CDN module still asks for its subscription state and page list.
 		'rocketcdn_subscription_controller',
 		'rocketcdn_query',

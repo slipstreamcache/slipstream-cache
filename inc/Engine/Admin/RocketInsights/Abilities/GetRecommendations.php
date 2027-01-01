@@ -6,7 +6,7 @@ namespace WP_Rocket\Engine\Admin\RocketInsights\Abilities;
 use WP_Rocket\Engine\Abilities\AbilitiesInterface;
 use WP_Rocket\Engine\Admin\RocketInsights\Recommendations\DataManager;
 use WP_Rocket\Engine\Admin\RocketInsights\Recommendations\Overrides\Overrides;
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 
 class GetRecommendations implements AbilitiesInterface {
 	use TrackingTrait;

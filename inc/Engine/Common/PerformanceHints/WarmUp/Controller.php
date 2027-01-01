@@ -5,7 +5,7 @@ namespace WP_Rocket\Engine\Common\PerformanceHints\WarmUp;
 
 use WP_Rocket\Admin\Options_Data;
 use WP_Rocket\Engine\Common\Utils;
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\License\API\User;
 
 class Controller {
 	/**

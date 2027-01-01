@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace WP_Rocket\Engine\CDN;
 
 use WP_Rocket\Admin\Options;
-use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
+use WP_Rocket\Engine\CDN\RocketCDN\SubscriptionController;
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Event_Management\Subscriber_Interface;
 
@@ -41,7 +41,7 @@ class CdnStateBridge implements Subscriber_Interface {
 	 * @param SubscriptionController $subscription_controller Subscription controller.
 	 * @param Options                $options_api              WP Options API instance.
 	 */
-	public function __construct( SubscriptionController $subscription_controller, Options $options_api ) {
+	public function __construct( $subscription_controller, Options $options_api ) {
 		$this->subscription_controller = $subscription_controller;
 		$this->options_api             = $options_api;
 	}

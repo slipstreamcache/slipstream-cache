@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace WP_Rocket\Engine\CDN;
 
-use WP_Rocket\Slipstream\NullService as RocketCDN; // Slipstream Cache: RocketCDN is disabled.
+use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN;
 use WP_Rocket\Engine\Common\Utils;
 
 class Cache {
@@ -20,7 +20,7 @@ class Cache {
 	 *
 	 * @param RocketCDN $query RocketCDN Query instance.
 	 */
-	public function __construct( RocketCDN $query ) {
+	public function __construct( $query ) {
 		$this->query = $query;
 	}
 

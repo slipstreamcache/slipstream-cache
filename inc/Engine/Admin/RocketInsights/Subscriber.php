@@ -13,7 +13,7 @@ use WP_Rocket\Engine\Admin\RocketInsights\{
 };
 use WP_Rocket\Admin\Options_Data;
 use WP_Rocket\Engine\Common\Utils;
-use WP_Rocket\Slipstream\NullService as Renewal; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\License\Renewal;
 use WP_Rocket\Event_Management\Subscriber_Interface;
 use WP_Rocket\Logger\LoggerAware;
 use WP_Rocket\Logger\LoggerAwareInterface;

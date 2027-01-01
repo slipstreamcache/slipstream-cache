@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace WP_Rocket\Engine\CDN;
 
 use WP_Rocket\Admin\Options_Data;
-use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
+use WP_Rocket\Engine\CDN\RocketCDN\SubscriptionController;
+use WP_Rocket\Engine\License\API\User;
 
 /**
  * Handles the CDN driver context.
@@ -80,7 +80,7 @@ class Context {
 	 * @param SubscriptionController $subscription_controller Subscription controller.
 	 * @param User                   $user                    License User instance.
 	 */
-	public function __construct( Options_Data $options, SubscriptionController $subscription_controller, User $user ) {
+	public function __construct( Options_Data $options, $subscription_controller, User $user ) {
 		$this->options                 = $options;
 		$this->subscription_controller = $subscription_controller;
 		$this->user                    = $user;

@@ -7,13 +7,13 @@ use WP_Rocket\Engine\CDN\{
 	CdnStateBridge,
 	CNAMEValidator,
 	Context,
-	Drivers\DriverInterface
+	Drivers\DriverInterface,
+	RocketCDN\Database\Queries\RocketCDN as RocketCDNQuery,
+	RocketCDN\SubscriptionController
 };
-use WP_Rocket\Slipstream\NullService as RocketCDNQuery; // Slipstream Cache: RocketCDN is disabled.
-use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Optimization\UrlTrait;
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 use WP_Rocket\Event_Management\Subscriber_Interface;
 
 /**
@@ -105,9 +105,9 @@ class Subscriber implements Subscriber_Interface {
 		Options_Data $options,
 		CDN $cdn,
 		Options $options_api,
-		SubscriptionController $subscription_controller,
+		$subscription_controller,
 		Cache $cache,
-		RocketCDNQuery $query,
+		$query,
 		CdnStateBridge $cdn_state_bridge,
 		?DriverInterface $driver = null,
 		?CNAMEValidator $cname_validator = null

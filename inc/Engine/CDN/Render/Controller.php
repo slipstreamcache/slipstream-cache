@@ -8,12 +8,12 @@ use WP_Rocket\Engine\CDN\Cache;
 use WP_Rocket\Engine\CDN\Context;
 use WP_Rocket\Admin\Options;
 use WP_Rocket\Admin\Options_Data;
-use WP_Rocket\Slipstream\NullService as SubscriptionController; // Slipstream Cache: RocketCDN is disabled.
+use WP_Rocket\Engine\CDN\RocketCDN\SubscriptionController;
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
-use WP_Rocket\Slipstream\NullService as RocketCDNQuery; // Slipstream Cache: RocketCDN is disabled.
-use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
-use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
+use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN as RocketCDNQuery;
+use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Engine\Tracking\TrackingTrait;
 
 /**
  * Handles business logic for CDN driver sections, exclusion fields,
@@ -113,8 +113,8 @@ class Controller extends Abstract_Render {
 		Context $context,
 		Options_Data $options,
 		Options $options_api,
-		RocketCDNQuery $cdn_query,
-		SubscriptionController $subscription_controller,
+		$cdn_query,
+		$subscription_controller,
 		User $user,
 		Cache $cache
 	) {
