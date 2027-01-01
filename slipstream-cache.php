@@ -104,15 +104,6 @@ if ( ! defined( 'WP_ROCKET_LASTVERSION' ) ) {
 	define( 'WP_ROCKET_LASTVERSION', '3.23.5.1' );
 }
 
-/**
- * We use is_readable() with @ silencing as WP_Filesystem() can use different methods to access the filesystem.
- *
- * This is more performant and more compatible. It allows us to work around file permissions and missing credentials.
- */
-if ( @is_readable( WP_ROCKET_PATH . 'licence-data.php' ) ) { //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-	@include WP_ROCKET_PATH . 'licence-data.php'; //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-}
-
 require WP_ROCKET_INC_PATH . 'compat.php';
 require WP_ROCKET_INC_PATH . 'classes/class-wp-rocket-requirements-check.php';
 

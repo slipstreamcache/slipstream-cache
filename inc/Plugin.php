@@ -32,7 +32,6 @@ use WP_Rocket\Engine\CDN\ServiceProvider as CDNServiceProvider;
 use WP_Rocket\Engine\CriticalPath\ServiceProvider as CriticalPathServiceProvider;
 use WP_Rocket\Engine\HealthCheck\ServiceProvider as HealthCheckServiceProvider;
 use WP_Rocket\Engine\Heartbeat\ServiceProvider as HeartbeatServiceProvider;
-use WP_Rocket\Engine\License\ServiceProvider as LicenseServiceProvider;
 use WP_Rocket\Engine\Media\ServiceProvider as MediaServiceProvider;
 use WP_Rocket\Engine\Media\AboveTheFold\ServiceProvider as ATFServiceProvider;
 use WP_Rocket\Engine\Optimization\AdminServiceProvider as OptimizationAdminServiceProvider;
@@ -63,6 +62,7 @@ use WP_Rocket\Engine\Media\PreconnectExternalDomains\ServiceProvider as Preconne
 use WP_Rocket\Engine\Tracking\ServiceProvider as TrackingServiceProvider;
 use WP_Rocket\Engine\Admin\RocketInsights\ServiceProvider as RocketInsightsServiceProvider;
 use WP_Rocket\Engine\Abilities\ServiceProvider as AbilitiesServiceProvider;
+use WP_Rocket\Slipstream\ServiceProvider as SlipstreamServiceProvider;
 
 /**
  * Plugin Manager.
@@ -152,6 +152,9 @@ class Plugin {
 		$this->container->addServiceProvider( new LoggerServiceProvider() );
 
 		$this->container->get( 'logger' );
+
+		// Slipstream Cache: inert stand-ins for the removed vendor services.
+		$this->container->addServiceProvider( new SlipstreamServiceProvider() );
 
 		$this->container->addServiceProvider( new AdminDatabaseServiceProvider() );
 		$this->container->addServiceProvider( new SupportServiceProvider() );
@@ -295,7 +298,6 @@ class Plugin {
 		$this->container->addServiceProvider( new DelayJSServiceProvider() );
 		$this->container->addServiceProvider( new RUCSSServiceProvider() );
 		$this->container->addServiceProvider( new HeartbeatServiceProvider() );
-		$this->container->addServiceProvider( new LicenseServiceProvider() );
 		$this->container->addServiceProvider( new ThemesServiceProvider() );
 		$this->container->addServiceProvider( new APIServiceProvider() );
 		$this->container->addServiceProvider( new CommonExtractCSSServiceProvider() );
@@ -317,7 +319,6 @@ class Plugin {
 
 		$common_subscribers = [
 			'admin_bar_subscriber',
-			'license_subscriber',
 			'cdn_subscriber',
 			'cdn_admin_subscriber',
 			'cdn_state_bridge',

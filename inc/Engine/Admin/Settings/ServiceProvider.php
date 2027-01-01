@@ -69,12 +69,10 @@ class ServiceProvider extends AbstractServiceProvider {
 					'settings_render',
 					'beacon',
 					'db_optimization',
-					'user_client',
 					'delay_js_sitelist',
 					'template_path',
 					'options',
 					'ri_context',
-					'user',
 				]
 			);
 		$this->getContainer()->addShared( 'settings_page_subscriber', Subscriber::class )

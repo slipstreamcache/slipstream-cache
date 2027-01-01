@@ -407,17 +407,7 @@ class Settings {
 
 		$input['varnish_auto_purge'] = ! empty( $input['varnish_auto_purge'] ) ? 1 : 0;
 
-		if ( ! rocket_valid_key() ) {
-			$checked = rocket_check_key();
-		}
-
-		if ( isset( $checked ) && is_array( $checked ) ) {
-			$input['consumer_key']   = $checked['consumer_key'];
-			$input['consumer_email'] = $checked['consumer_email'];
-			$input['secret_key']     = $checked['secret_key'];
-		}
-
-		if ( ! empty( $input['secret_key'] ) && empty( $input['ignore'] ) && rocket_valid_key() ) {
+		if ( empty( $input['ignore'] ) ) {
 			// Add a "Settings saved." admin notice only if not already added, by WP Rocket ('updated')
 			// or by core's options.php ('success').
 			$notices = array_merge( (array) $wp_settings_errors, (array) get_transient( 'settings_errors' ) );

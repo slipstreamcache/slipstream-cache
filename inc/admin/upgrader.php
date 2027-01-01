@@ -30,11 +30,6 @@ function rocket_upgrader() {
 		$options['version']          = WP_ROCKET_VERSION;
 		$options['previous_version'] = $actual_version;
 
-		$keys = rocket_check_key();
-		if ( is_array( $keys ) ) {
-			$options = array_merge( $keys, $options );
-		}
-
 		update_option( WP_ROCKET_SLUG, $options );
 	}
 
@@ -47,10 +42,6 @@ function rocket_upgrader() {
 	) {
 		wp_safe_redirect( esc_url_raw( admin_url( 'options-general.php?page=wprocket' ) ) );
 		exit;
-	}
-
-	if ( ! rocket_valid_key() && current_user_can( 'rocket_manage_options' ) && 'wprocket' === $page ) {
-		add_action( 'admin_notices', 'rocket_need_api_key' );
 	}
 }
 add_action( 'admin_init', 'rocket_upgrader' );

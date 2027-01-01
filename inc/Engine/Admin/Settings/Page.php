@@ -3,8 +3,6 @@ namespace WP_Rocket\Engine\Admin\Settings;
 
 use WP_Rocket\Engine\Admin\Database\Optimization;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
-use WP_Rocket\Engine\License\API\User;
-use WP_Rocket\Engine\License\API\UserClient;
 use WP_Rocket\Engine\Optimization\DelayJS\Admin\SiteList;
 use WP_Rocket\Engine\Optimization\DelayJS\Admin\Settings as DelayJSSettings;
 use WP_Rocket\Engine\Admin\RocketInsights\Context\Context;
@@ -85,13 +83,6 @@ class Page extends Abstract_Render {
 	private $optimize;
 
 	/**
-	 * User client instance.
-	 *
-	 * @var UserClient
-	 */
-	private $user_client;
-
-	/**
 	 * Delay JS Site List controller.
 	 *
 	 * @var SiteList
@@ -113,13 +104,6 @@ class Page extends Abstract_Render {
 	private $ri_context;
 
 	/**
-	 * Shared user instance
-	 *
-	 * @var User
-	 */
-	private $shared_user;
-
-	/**
 	 * Creates an instance of the Page object.
 	 *
 	 * @param array        $args        Array of required arguments to add the admin page.
@@ -127,12 +111,10 @@ class Page extends Abstract_Render {
 	 * @param Render       $render      Render instance.
 	 * @param Beacon       $beacon      Beacon instance.
 	 * @param Optimization $optimize    Database optimization instance.
-	 * @param UserClient   $user_client User client instance.
 	 * @param SiteList     $delayjs_sitelist User client instance.
 	 * @param string       $template_path Path to views.
 	 * @param Options_Data $options       WP Rocket options instance.
 	 * @param Context      $ri_context   Rocket Insights context instance.
-	 * @param User         $shared_user  Shared user instance.
 	 * @since 3.0
 	 */
 	public function __construct(
@@ -141,12 +123,10 @@ class Page extends Abstract_Render {
 		Render $render,
 		Beacon $beacon,
 		Optimization $optimize,
-		UserClient $user_client,
 		SiteList $delayjs_sitelist,
 		$template_path,
 		Options_Data $options,
-		Context $ri_context,
-		User $shared_user
+		Context $ri_context
 	) {
 		parent::__construct( $template_path );
 		$args = array_merge(
@@ -165,11 +145,9 @@ class Page extends Abstract_Render {
 		$this->render           = $render;
 		$this->beacon           = $beacon;
 		$this->optimize         = $optimize;
-		$this->user_client      = $user_client;
 		$this->delayjs_sitelist = $delayjs_sitelist;
 		$this->options          = $options;
 		$this->ri_context       = $ri_context;
-		$this->shared_user      = $shared_user;
 	}
 
 	/**
@@ -220,24 +198,18 @@ class Page extends Abstract_Render {
 	 * @since 3.0
 	 */
 	public function render_page() {
-		$rocket_valid_key = rocket_valid_key();
-		if ( $rocket_valid_key ) {
-			$this->dashboard_section();
-			$this->rocket_insights_section();
-			$this->cdn_section();
-			$this->assets_section();
-			$this->media_section();
-			$this->preload_section();
-			$this->advanced_cache_section();
-			$this->database_section();
-			$this->heartbeat_section();
-			$this->account_section();
-			$this->addons_section();
-			$this->cloudflare_section();
-			$this->sucuri_section();
-		} else {
-			$this->license_section();
-		}
+		$this->dashboard_section();
+		$this->rocket_insights_section();
+		$this->cdn_section();
+		$this->assets_section();
+		$this->media_section();
+		$this->preload_section();
+		$this->advanced_cache_section();
+		$this->database_section();
+		$this->heartbeat_section();
+		$this->addons_section();
+		$this->cloudflare_section();
+		$this->sucuri_section();
 
 		$this->render->set_settings( $this->settings->get_settings() );
 
@@ -245,7 +217,7 @@ class Page extends Abstract_Render {
 
 		$this->render->set_hidden_settings( $this->settings->get_hidden_settings() );
 
-		$btn_submit_text = $rocket_valid_key ? __( 'Save Changes', 'rocket' ) : __( 'Validate License', 'rocket' );
+		$btn_submit_text = __( 'Save Changes', 'rocket' );
 		echo $this->render->generate( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
 			'page',
 			[
@@ -341,64 +313,6 @@ class Page extends Abstract_Render {
 	}
 
 	/**
-	 * Returns the customer data to display on the account page
-	 *
-	 * @since 3.7.3 Update to use the user client class to get the data
-	 * @since 3.0
-	 *
-	 * @return array
-	 */
-	public function customer_data() {
-		$user_data = $this->user_client->get_user_data();
-		$user      = new User( $user_data );
-
-		$data = [
-			'license_expiration'       => __( 'Unavailable', 'rocket' ),
-			'license_class'            => 'wpr-isInvalid',
-			'is_from_one_dot_com'      => false,
-			'can_update_plugin'        => false,
-			'update_blocked_reason'    => '',
-			'license_expiration_label' => __( 'Expiration date', 'rocket' ),
-		];
-
-		$data['license_type'] = rocket_get_license_type( $user_data );
-
-		if ( ! is_object( $user_data ) ) {
-			return $data;
-		}
-
-		// The refresh of the customer data runs in this request: keep the shared user current for the assistant check.
-		$this->shared_user->set_user( $user_data );
-
-		/** This filter is documented in inc/Engine/Support/Subscriber.php */
-		$data['assistant_available'] = wpm_apply_filters_typed( 'boolean', 'rocket_ai_assistant_available', true );
-
-		if ( ! empty( $user_data->licence_expiration ) ) {
-			$data['license_class'] = ( time() < $user_data->licence_expiration && ! $user->is_revoked() ) ? 'wpr-isValid' : 'wpr-isInvalid';
-		}
-
-		if ( $user->is_revoked() ) {
-			$data['license_expiration'] = __( 'Ended', 'rocket' );
-		} elseif ( ! empty( $user_data->licence_expiration ) ) {
-			$data['license_expiration'] = date_i18n( get_option( 'date_format' ), (int) $user_data->licence_expiration );
-		}
-
-		if ( isset( $user_data->{'has_one-com_account'} ) ) {
-			$data['is_from_one_dot_com'] = (bool) $user_data->{'has_one-com_account'};
-		}
-
-		// Get plugin update status.
-		$data['can_update_plugin']     = $user->can_update_plugin();
-		$data['update_blocked_reason'] = $user->get_update_blocked_reason();
-
-		if ( $user->is_trial_customer() ) {
-			$data['license_expiration_label'] = __( 'Trial end date', 'rocket' );
-		}
-
-		return $data;
-	}
-
-	/**
 	 * Toggle sliding checkboxes option value.
 	 *
 	 * @since 3.0
@@ -450,80 +364,6 @@ class Page extends Abstract_Render {
 		}
 
 		return $value;
-	}
-
-	/**
-	 * Registers License section.
-	 *
-	 * @since 3.0
-	 */
-	private function license_section() {
-		$this->settings->add_page_section(
-			'license',
-			[
-				'title' => __( 'License', 'rocket' ),
-			]
-		);
-
-		$this->settings->add_settings_sections(
-			[
-				'license_section' => [
-					'type' => 'nocontainer',
-					'page' => 'license',
-				],
-			]
-		);
-
-		$this->settings->add_settings_fields(
-			[
-				'consumer_key'   => [
-					'type'              => 'text',
-					'label'             => __( 'API key', 'rocket' ),
-					'default'           => '',
-					'container_class'   => [
-						'wpr-field--split',
-						'wpr-isDisabled',
-					],
-					'section'           => 'license_section',
-					'page'              => 'license',
-					'sanitize_callback' => 'sanitize_text_field',
-					'input_attr'        => [
-						'disabled' => 1,
-					],
-				],
-				'consumer_email' => [
-					'type'              => 'text',
-					'label'             => __( 'Email address', 'rocket' ),
-					'default'           => '',
-					'container_class'   => [
-						'wpr-field--split',
-						'wpr-isDisabled',
-					],
-					'section'           => 'license_section',
-					'page'              => 'license',
-					'sanitize_callback' => 'sanitize_email',
-					'input_attr'        => [
-						'disabled' => 1,
-					],
-				],
-			]
-		);
-	}
-
-	/**
-	 * Registers Account section.
-	 *
-	 * @since 3.24
-	 */
-	private function account_section() {
-		$this->settings->add_page_section(
-			'account',
-			[
-				'title'            => __( 'Account', 'rocket' ),
-				'menu_description' => __( 'License & billing', 'rocket' ),
-				'customer_data'    => $this->customer_data(),
-			]
-		);
 	}
 
 	/**

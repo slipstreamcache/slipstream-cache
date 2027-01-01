@@ -208,7 +208,6 @@ class Render extends Abstract_Render {
 			'backend',
 			'tools',
 			'help',
-			'account',
 		];
 
 		$entries = [];

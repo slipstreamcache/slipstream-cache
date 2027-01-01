@@ -62,7 +62,6 @@ class Subscriber implements Subscriber_Interface, PluginFamilyInterface {
 		$events = [
 			'admin_menu'                             => 'add_admin_page',
 			'admin_init'                             => 'configure',
-			'wp_ajax_rocket_refresh_customer_data'   => 'refresh_customer_data',
 			'wp_ajax_rocket_toggle_option'           => 'toggle_option',
 			'rocket_settings_menu_navigation'        => [
 				[ 'add_menu_tools_page' ],
@@ -239,27 +238,6 @@ class Subscriber implements Subscriber_Interface, PluginFamilyInterface {
 	 */
 	public function configure() {
 		$this->page->configure();
-	}
-
-	/**
-	 * Gets customer data to refresh it on the dashboard with AJAX.
-	 *
-	 * @since 3.0
-	 *
-	 * @return string
-	 */
-	public function refresh_customer_data() {
-		check_ajax_referer( 'rocket-ajax' );
-
-		if ( ! current_user_can( 'rocket_manage_options' ) ) {
-			wp_die();
-		}
-
-		delete_transient( 'wp_rocket_customer_data' );
-		delete_transient( 'wpr_user_information_timeout_active' );
-		delete_transient( 'wpr_user_information_timeout' );
-
-		return wp_send_json_success( $this->page->customer_data() );
 	}
 
 	/**

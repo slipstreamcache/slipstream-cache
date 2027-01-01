@@ -5,7 +5,7 @@ namespace WP_Rocket\Engine\Optimization\DynamicLists;
 
 use WP_Rocket\Abstract_Render;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
-use WP_Rocket\Engine\License\API\User;
+use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
 use WP_REST_Response;
 use WP_Error;
 

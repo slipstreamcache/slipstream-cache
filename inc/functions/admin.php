@@ -2,39 +2,6 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * This warning is displayed when the API KEY isn't already set or not valid
- *
- * @since 1.0
- */
-function rocket_need_api_key() {
-	$message = '';
-	$errors  = (array) get_transient( 'rocket_check_key_errors' );
-
-	foreach ( $errors as $error ) {
-		// Sentinel set by rocket_valid_key() before the textdomain loads; translate at render time.
-		if ( 'invalid_license_data' === $error ) {
-			$error = __( 'The provided license data are not valid.', 'rocket' ) .
-				' <br>' .
-				// Translators: %1$s = opening link tag, %2$s = closing link tag.
-				sprintf( __( 'To resolve, please %1$scontact support%2$s.', 'rocket' ), '<a href="https://wp-rocket.me/support/" rel="noopener noreferrer" target=_"blank">', '</a>' );
-		}
-
-		$message .= '<p>' . $error . '</p>';
-	}
-
-	?>
-	<div class="notice notice-error">
-		<p><strong><?php echo esc_html( WP_ROCKET_PLUGIN_NAME ); ?></strong>
-		<?php
-		echo esc_html( _n( 'There seems to be an issue validating your license. Please see the error message below.', 'There seems to be an issue validating your license. You can see the error messages below.', count( $errors ), 'rocket' ) );
-		?>
-		</p>
-		<?php echo wp_kses_post( $message ); ?>
-	</div>
-	<?php
-}
-
-/**
  * Renew all boxes for everyone if $uid is missing
  *
  * @since 1.1.10
@@ -564,42 +531,6 @@ function rocket_create_options_hash( $value ) {
 	ksort( $value_diff );
 
 	return md5( wp_json_encode( $value_diff ) );
-}
-
-/**
- * This function returns the license type for a customer.
- *
- * @param object $customer_data customer data as an object.
- * @return string the type of the license the user has.
- */
-function rocket_get_license_type( $customer_data ) {
-	if ( false === $customer_data
-		||
-		! isset( $customer_data->licence_account )
-	) {
-		return __( 'Unavailable', 'rocket' );
-	}
-
-	if ( isset( $customer_data->licence->is_revoked ) && $customer_data->licence->is_revoked ) {
-		return __( 'Revoked', 'rocket' );
-	}
-
-	// The licence name directly from User endpoint.
-	if ( ! empty( $customer_data->licence->name ) ) {
-		return esc_html( $customer_data->licence->name );
-	}
-
-	// Fallback to licence account.
-	if ( 1 <= $customer_data->licence_account
-		&&
-		$customer_data->licence_account < 3
-	) {
-		return 'Single';
-	} elseif ( -1 === (int) $customer_data->licence_account ) {
-		return 'Infinite';
-	}
-
-	return 'Plus';
 }
 
 /**
