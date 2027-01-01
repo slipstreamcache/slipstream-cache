@@ -2,6 +2,16 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+/*
+ * Slipstream Cache shares its options, cache folders and database tables with WP Rocket.
+ * When the original plugin is active on the site, leave all of that data in place.
+ */
+require_once __DIR__ . '/inc/Slipstream/guard.php';
+
+if ( slipstream_cache_original_plugin_active( __DIR__ . '/slipstream-cache.php' ) ) {
+	return;
+}
+
 if ( ! defined( 'WP_ROCKET_CACHE_ROOT_PATH' ) ) {
 	define( 'WP_ROCKET_CACHE_ROOT_PATH', WP_CONTENT_DIR . '/cache/' );
 }

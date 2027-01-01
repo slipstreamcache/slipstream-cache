@@ -672,7 +672,7 @@ function rocket_notice_html( $args ) {
 			// We add a link to permit "force deactivation", use at your own risks.
 			if ( $permit_force_deactivation ) {
 				global $status, $page, $s;
-				$plugin_file  = 'wp-rocket/wp-rocket.php';
+				$plugin_file  = plugin_basename( WP_ROCKET_FILE );
 				$rocket_nonce = wp_create_nonce( 'force_deactivation' );
 
 				$args['action'] = '<a href="' . wp_nonce_url( 'plugins.php?action=deactivate&amp;rocket_nonce=' . $rocket_nonce . '&amp;plugin=' . $plugin_file . '&amp;plugin_status=' . $status . '&amp;paged=' . $page . '&amp;s=' . $s, 'deactivate-plugin_' . $plugin_file ) . '">' . __( 'Force deactivation ', 'rocket' ) . '</a>';

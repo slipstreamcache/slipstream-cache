@@ -31,7 +31,7 @@ class Subscriber implements Subscriber_Interface {
 			'admin_footer-plugins.php'                    => 'insert_deactivation_intent_form',
 			'admin_enqueue_scripts'                       => 'add_modal_assets',
 			'admin_post_rocket_deactivation'              => 'safe_mode_or_deactivate',
-			'plugin_action_links_wp-rocket/wp-rocket.php' => 'add_data_attribute',
+			'plugin_action_links_' . plugin_basename( rocket_get_constant( 'WP_ROCKET_FILE' ) ) => 'add_data_attribute',
 		];
 	}
 

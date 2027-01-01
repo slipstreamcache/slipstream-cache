@@ -1,23 +1,42 @@
 <?php
 /**
- * Plugin Name: WP Rocket
- * Plugin URI: https://wp-rocket.me
- * Description: The best WordPress performance plugin.
+ * Plugin Name: Slipstream Cache
+ * Plugin URI: https://github.com/slipstreamcache/slipstream-cache
+ * Description: Page caching and performance optimization for WordPress. Based on WP Rocket. Independent project, not affiliated with WP Media.
  * Version: 3.24.5
  * Requires at least: 5.8
  * Requires PHP: 7.4
- * Code Name: Iego
- * Author: WP Media
- * Author URI: https://wp-media.me
- * Licence: GPLv2 or later
+ * Author: Slipstream Cache
+ * Author URI: https://github.com/slipstreamcache
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI: https://github.com/slipstreamcache/slipstream-cache
  *
  * Text Domain: rocket
  * Domain Path: /languages
  *
  * Copyright 2013-2026 WP Rocket
+ *
+ * Slipstream Cache is a modified version of WP Rocket (https://github.com/wp-media/wp-rocket),
+ * distributed under the GNU General Public License, version 2 or later.
+ * This file was renamed from wp-rocket.php and modified for Slipstream Cache on 2027-01-01:
+ * plugin header, check for the original plugin, removal of the licence data include.
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/*
+ * Slipstream Cache keeps the internal names of WP Rocket (constants, functions, classes, options),
+ * so it must not load when the original plugin is loaded or active on the site.
+ */
+require_once __DIR__ . '/inc/Slipstream/guard.php';
+
+if ( slipstream_cache_original_plugin_active( __FILE__ ) ) {
+	add_action( 'admin_notices', 'slipstream_cache_conflict_notice' );
+	add_action( 'network_admin_notices', 'slipstream_cache_conflict_notice' );
+
+	return;
+}
 
 // Rocket defines.
 define( 'WP_ROCKET_VERSION',               '3.24.5' );
@@ -98,7 +117,7 @@ require WP_ROCKET_INC_PATH . 'compat.php';
 require WP_ROCKET_INC_PATH . 'classes/class-wp-rocket-requirements-check.php';
 
 /**
- * Loads WP Rocket translations
+ * Loads the plugin translations
  *
  * @since 3.0
  * @author Remy Perona
@@ -112,7 +131,7 @@ add_action( 'init', 'rocket_load_textdomain' );
 
 $wp_rocket_requirement_checks = new WP_Rocket_Requirements_Check(
 	[
-		'plugin_name'         => 'WP Rocket',
+		'plugin_name'         => 'Slipstream Cache',
 		'plugin_file'         => WP_ROCKET_FILE,
 		'plugin_version'      => WP_ROCKET_VERSION,
 		'plugin_last_version' => WP_ROCKET_LASTVERSION,

@@ -52,10 +52,11 @@ function rocket_init() {
 
 	// Last constants.
 	if ( ! defined( 'WP_ROCKET_PLUGIN_NAME' ) ) {
-		define( 'WP_ROCKET_PLUGIN_NAME', 'WP Rocket' );
+		define( 'WP_ROCKET_PLUGIN_NAME', 'Slipstream Cache' );
 	}
 	if ( ! defined( 'WP_ROCKET_PLUGIN_SLUG' ) ) {
-		define( 'WP_ROCKET_PLUGIN_SLUG', sanitize_key( WP_ROCKET_PLUGIN_NAME ) );
+		// Internal slug, kept as "wprocket": screen ids and third-party code rely on it.
+		define( 'WP_ROCKET_PLUGIN_SLUG', 'wprocket' );
 	}
 
 	require WP_ROCKET_INC_PATH . '/API/bypass.php';

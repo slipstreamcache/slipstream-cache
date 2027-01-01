@@ -53,7 +53,7 @@ parameters:
 		- %currentWorkingDirectory%/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
 		- %currentWorkingDirectory%/vendor/php-stubs/wordpress-tests-stubs/wordpress-tests-stubs.php
 		- %currentWorkingDirectory%/vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
-		- %currentWorkingDirectory%/wp-rocket.php
+		- %currentWorkingDirectory%/slipstream-cache.php
 	excludePaths:
 		 - %currentWorkingDirectory%/inc/vendors/
 		 # These need plugin stubs!
