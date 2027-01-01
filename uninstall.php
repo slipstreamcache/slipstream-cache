@@ -1,18 +1,19 @@
 <?php
 /*
- * Modified for Slipstream Cache on 2027-01-01: the shared data is kept when the original plugin is active; the support chat clean-up is removed.
+ * Modified for Slipstream Cache on 2027-01-01: the shared data is kept when the original plugin is installed, active or not; the support chat clean-up is removed.
  * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 /*
- * Slipstream Cache shares its options, cache folders and database tables with WP Rocket.
- * When the original plugin is active on the site, leave all of that data in place.
+ * Slipstream Cache shares its options, cache folders, configuration files and database tables with WP Rocket.
+ * When the original plugin is installed on the site, even if it is not active, all of that data is left in place:
+ * WP Rocket still needs it, and removes it when it is deleted itself.
  */
 require_once __DIR__ . '/inc/Slipstream/guard.php';
 
-if ( slipstream_cache_original_plugin_active( __DIR__ . '/slipstream-cache.php' ) ) {
+if ( slipstream_cache_original_plugin_installed( __DIR__ . '/slipstream-cache.php' ) ) {
 	return;
 }
 

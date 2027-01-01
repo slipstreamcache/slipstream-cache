@@ -4,11 +4,13 @@
  *
  * Slipstream Cache is based on WP Rocket and keeps its internal constants,
  * functions, classes and option names. The two plugins therefore cannot run
- * on the same site at the same time. This file holds the check used by the
+ * on the same site at the same time. This file holds the checks used by the
  * main plugin file and by uninstall.php to stay out of the way when the
  * original plugin is loaded or active: Slipstream Cache then loads nothing,
  * deactivates itself the next time an administrator opens the dashboard, and
- * explains why.
+ * explains why. It also tells if the original plugin is installed at all,
+ * active or not: the data that both plugins share is then left in place when
+ * Slipstream Cache is deleted.
  *
  * New file, added for Slipstream Cache on 2027-01-01.
  *
@@ -26,8 +28,8 @@ if ( ! function_exists( 'slipstream_cache_original_plugin_active' ) ) {
 	 * @return bool
 	 */
 	function slipstream_cache_original_plugin_active( $own_file ) {
-		// Already loaded in this request, for example as a must-use plugin.
-		if ( defined( 'WP_ROCKET_VERSION' ) ) {
+		// Already loaded in this request, for example as a must-use plugin. Slipstream Cache defines the same constant when it loads itself.
+		if ( defined( 'WP_ROCKET_VERSION' ) && ! defined( 'SLIPSTREAM_CACHE_URL' ) ) {
 			return true;
 		}
 
@@ -53,6 +55,54 @@ if ( ! function_exists( 'slipstream_cache_original_plugin_active' ) ) {
 		}
 
 		return false;
+	}
+}
+
+if ( ! function_exists( 'slipstream_cache_original_plugin_files' ) ) {
+	/**
+	 * Lists the copies of the original WP Rocket plugin found in the plugins folder, active or not.
+	 *
+	 * The folder is read directly: the list of plugins that WordPress keeps can be out of date
+	 * in the request that deletes a plugin.
+	 *
+	 * @param string $own_file Absolute path to the Slipstream Cache main file.
+	 *
+	 * @return string[] Plugin files relative to the plugins folder, for example "wp-rocket/wp-rocket.php".
+	 */
+	function slipstream_cache_original_plugin_files( $own_file ) {
+		$found = [];
+		$own   = dirname( plugin_basename( $own_file ) );
+
+		if ( is_file( WP_PLUGIN_DIR . '/wp-rocket.php' ) ) {
+			$found[] = 'wp-rocket.php';
+		}
+
+		$folders = is_dir( WP_PLUGIN_DIR ) ? scandir( WP_PLUGIN_DIR ) : [];
+
+		foreach ( is_array( $folders ) ? $folders : [] as $folder ) {
+			if ( '' === $folder || '.' === $folder[0] || $folder === $own ) {
+				continue;
+			}
+
+			if ( is_file( WP_PLUGIN_DIR . '/' . $folder . '/wp-rocket.php' ) ) {
+				$found[] = $folder . '/wp-rocket.php';
+			}
+		}
+
+		return $found;
+	}
+}
+
+if ( ! function_exists( 'slipstream_cache_original_plugin_installed' ) ) {
+	/**
+	 * Tells if the original WP Rocket plugin is installed on this site, active or not.
+	 *
+	 * @param string $own_file Absolute path to the Slipstream Cache main file.
+	 *
+	 * @return bool
+	 */
+	function slipstream_cache_original_plugin_installed( $own_file ) {
+		return slipstream_cache_original_plugin_active( $own_file ) || [] !== slipstream_cache_original_plugin_files( $own_file );
 	}
 }
 
