@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace WP_Rocket\Engine\Cache\Abilities;
 
 use WP_Rocket\Engine\Abilities\AbilitiesInterface;
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 
 class ClearWebsiteCache implements AbilitiesInterface {
 	use TrackingTrait;

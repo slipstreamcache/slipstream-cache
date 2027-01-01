@@ -9,7 +9,7 @@ use WP_Rocket\Engine\Admin\RocketInsights\{
 	Context\Context,
 	Database\Queries\RocketInsights as Query
 };
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 
 class RemovePageInsights implements AbilitiesInterface {
 	use NormalizeUrlTrait;

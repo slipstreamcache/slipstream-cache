@@ -5,7 +5,7 @@ namespace WP_Rocket\Engine\Abilities\Options;
 
 use WP_Rocket\Admin\Options_Data;
 use WP_Rocket\Engine\Abilities\AbilitiesInterface;
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 
 class GetOptions implements AbilitiesInterface {
 	use TrackingTrait;

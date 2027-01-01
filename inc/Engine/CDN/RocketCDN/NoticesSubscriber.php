@@ -6,9 +6,9 @@ use WP_Rocket\Admin\Options_Data;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\License\API\User;
-use WP_Rocket\Engine\Tracking\Tracking;
+use WP_Rocket\Slipstream\NullService as Tracking; // Slipstream Cache: no usage tracking.
 use WP_Rocket\Event_Management\Subscriber_Interface;
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 
 /**
  * Subscriber for the RocketCDN notices on WP Rocket settings page

@@ -9,7 +9,7 @@ use WP_Rocket\Engine\Admin\RocketInsights\{
 	Database\Queries\RocketInsights as Query,
 };
 use WP_Rocket\Event_Management\Subscriber_Interface;
-use WP_Rocket\Engine\Tracking\Tracking;
+use WP_Rocket\Slipstream\NullService as Tracking; // Slipstream Cache: no usage tracking.
 
 /**
  * Subscriber for enqueuing Rocket Insights assets on post listing pages

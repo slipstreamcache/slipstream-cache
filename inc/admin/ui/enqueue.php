@@ -27,8 +27,7 @@ function rocket_add_admin_css_js() {
 		apply_filters(
 			'rocket_localize_admin_script',
 			[
-				'nonce'      => wp_create_nonce( 'rocket-ajax' ),
-				'origin_url' => 'https://api.wp-rocket.me',
+				'nonce' => wp_create_nonce( 'rocket-ajax' ),
 			]
 		)
 	);
@@ -49,23 +48,6 @@ function rocket_add_admin_css_js_everywhere() {
 	wp_enqueue_style( 'wpr-admin-common', WP_ROCKET_ASSETS_CSS_URL . 'wpr-admin-common.css', [], WP_ROCKET_VERSION );
 }
 add_action( 'admin_enqueue_scripts', 'rocket_add_admin_css_js_everywhere', 11 );
-
-/**
- * Adds mixpanel JS code in header when analytics data should be sent
- *
- * @since 2.11
- * @deprecated 3.19.2 Use WP_Rocket\Engine\Tracking\Tracking class instead
- * @author Remy Perona
- */
-function rocket_add_mixpanel_code() {
-	_deprecated_function( __FUNCTION__, '3.19.2', 'WP_Rocket\Engine\Tracking\Tracking' );
-
-	// This functionality has been moved to the new Tracking system.
-	// The Tracking class now handles Mixpanel script injection via the
-	// inject_mixpanel_script() method.
-}
-// Remove the action hook - the new Tracking system handles this.
-
 
 /**
  * Add CSS & JS files for the Imagify installation call to action

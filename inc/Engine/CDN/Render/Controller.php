@@ -13,7 +13,7 @@ use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Admin\Beacon\Beacon;
 use WP_Rocket\Engine\CDN\RocketCDN\Database\Queries\RocketCDN as RocketCDNQuery;
 use WP_Rocket\Slipstream\NullService as User; // Slipstream Cache: there is no licence.
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 
 /**
  * Handles business logic for CDN driver sections, exclusion fields,
@@ -974,7 +974,7 @@ class Controller extends Abstract_Render {
 
 	/**
 	 * Localizes the `cdn_mode`/`cdn_status` tracking axis properties for JS-side
-	 * Mixpanel tracking, independently of {@see \WP_Rocket\Engine\Tracking\Tracking::localize_optin_status()}.
+	 * Mixpanel tracking.
 	 *
 	 * @return void
 	 */

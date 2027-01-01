@@ -104,28 +104,6 @@ settings_errors( $data['slug'] ); ?>
 		<?php endif; ?>
 	</div>
 
-	<div class="wpr-Popin wpr-Popin-Analytics">
-		<div class="wpr-Popin-header">
-			<h2 class="wpr-title1"><?php esc_html_e( 'Rocket Analytics', 'rocket' ); ?></h2>
-			<button class="wpr-Popin-close wpr-Popin-Analytics-close wpr-icon-close"></button>
-		</div>
-		<div class="wpr-Popin-content">
-			<p>
-			<?php
-				// translators: %1$s = <strong>, %2$s = </strong>.
-				printf( esc_html__( 'Below is a detailed view of all data WP Rocket will collect %1$sif granted permission.%2$s', 'rocket' ), '<strong>', '</strong>' );
-			?>
-			</p>
-			<?php echo rocket_data_collection_preview_table(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
-
-			<div class="wpr-Popin-flex">
-				<p><?php esc_html_e( 'WP Rocket will never transmit any domain names or email addresses (except for license validation), IP addresses, or third-party API keys.', 'rocket' ); ?></p>
-				<div>
-					<button class="wpr-button wpr-button--small wpr-button--icon wpr-icon-check wpr-button--blue wpr-rocket-analytics-cta<?php echo (bool) get_option( 'rocket_mixpanel_optin', 0 ) ? ' wpr-isHidden' : ''; ?>"><?php esc_html_e( 'Activate Rocket analytics', 'rocket' ); ?></button>
-				</div>
-			</div>
-		</div>
-	</div>
 	<div class="wpr-Popin-overlay"></div>
 	<?php
 	/**

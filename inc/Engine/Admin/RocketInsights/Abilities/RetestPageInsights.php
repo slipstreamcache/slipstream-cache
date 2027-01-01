@@ -13,7 +13,7 @@ use WP_Rocket\Engine\Common\{
 	JobManager\JobProcessor,
 	JobManager\Queue\Queue
 };
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 use WP_Rocket\Logger\Logger;
 
 class RetestPageInsights implements AbilitiesInterface {

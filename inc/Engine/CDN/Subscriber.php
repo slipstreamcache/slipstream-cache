@@ -13,7 +13,7 @@ use WP_Rocket\Engine\CDN\{
 };
 use WP_Rocket\Engine\Common\Utils;
 use WP_Rocket\Engine\Optimization\UrlTrait;
-use WP_Rocket\Engine\Tracking\TrackingTrait;
+use WP_Rocket\Slipstream\NoTrackingTrait as TrackingTrait; // Slipstream Cache: no usage tracking.
 use WP_Rocket\Event_Management\Subscriber_Interface;
 
 /**

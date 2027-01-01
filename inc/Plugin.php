@@ -59,7 +59,6 @@ use WP_Rocket\Engine\Optimization\LazyRenderContent\ServiceProvider as LRCServic
 use WP_Rocket\Engine\Media\Fonts\ServiceProvider as MediaFontsServiceProvider;
 use WP_Rocket\Engine\Media\PreloadFonts\ServiceProvider as PreloadFontsServiceProvider;
 use WP_Rocket\Engine\Media\PreconnectExternalDomains\ServiceProvider as PreconnectExternalDomainsServiceProvider;
-use WP_Rocket\Engine\Tracking\ServiceProvider as TrackingServiceProvider;
 use WP_Rocket\Engine\Admin\RocketInsights\ServiceProvider as RocketInsightsServiceProvider;
 use WP_Rocket\Engine\Abilities\ServiceProvider as AbilitiesServiceProvider;
 use WP_Rocket\Slipstream\ServiceProvider as SlipstreamServiceProvider;
@@ -314,7 +313,6 @@ class Plugin {
 		$this->container->addServiceProvider( new ThirdPartyServiceProvider() );
 		$this->container->addServiceProvider( new PreconnectExternalDomainsServiceProvider() );
 		$this->container->addServiceProvider( new RocketInsightsServiceProvider() );
-		$this->container->addServiceProvider( new TrackingServiceProvider() );
 		$this->container->addServiceProvider( new AdminBarServiceProvider() );
 
 		$common_subscribers = [
@@ -383,7 +381,6 @@ class Plugin {
 			'ri_recommendations_subscriber',
 			'ri_recommendations_settings_subscriber',
 			'post_subscriber',
-			'tracking_subscriber',
 			'logger_subscriber',
 		];
 
