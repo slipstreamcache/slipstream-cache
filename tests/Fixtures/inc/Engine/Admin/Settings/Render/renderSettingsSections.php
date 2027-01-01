@@ -1,32 +1,31 @@
 <?php
 
-$contains = [ 'data-wap-prompt="I need help with &#039;Page title&#039; &gt; &#039;Section title&#039;"', 'wpr-infoAction--help', 'Need Help?' ];
-$as_link  = [ 'href="https://docs.example.org/help"', 'target="_blank"', 'rel="noopener noreferrer"' ];
-$cdn_ctx  = 'data-wpr_track_context="Content Delivery"';
-$driver   = '<span class="rocketcdn-driver-js">RocketCDN</span>';
+$no_help = [ 'wpr-infoAction--help', 'Need Help?', 'data-wap-prompt', 'exclude-cdn-help-js', 'data-rocketcdn-url', 'data-other-cdn-url' ];
+$title   = '>Section title</h3>';
+$driver  = '<span class="rocketcdn-driver-js">RocketCDN</span>';
 
 return [
-	'fields_container_keeps_need_help' => [
+	'fields_container_prints_no_help_button' => [
 		'config'   => [ 'type' => 'fields_container' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ 'data-wpr_track_context="Settings"' ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'fields_container_on_cdn_page_tracks_content_delivery' => [
+	'fields_container_on_cdn_page_prints_no_help_button' => [
 		'config'   => [ 'type' => 'fields_container', 'page' => 'page_cdn' ],
-		'expected' => [ 'contains' => array_merge( $contains, [ $cdn_ctx ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'fields_container_on_rocket_insights_page_tracks_rocket_insights' => [
+	'fields_container_on_rocket_insights_page_prints_no_help_button' => [
 		'config'   => [ 'type' => 'fields_container', 'page' => 'rocket_insights' ],
-		'expected' => [ 'contains' => array_merge( $contains, [ 'data-wpr_track_context="Rocket Insights"' ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'addons_container_keeps_need_help' => [
+	'addons_container_prints_no_help_button' => [
 		'config'   => [ 'type' => 'addons_container' ],
-		'expected' => [ 'contains' => array_merge( $contains, [ '<button', 'data-wpr_track_context="Addons"' ] ), 'not_contains' => [ 'href=', 'target="_blank"' ] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'nocontainer_with_title_keeps_need_help' => [
+	'nocontainer_with_title_prints_no_help_button' => [
 		'config'   => [ 'type' => 'nocontainer_with_title' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ 'data-wpr_track_context="Settings"' ] ), 'not_contains' => [ 'exclude-cdn-help-js', 'data-rocketcdn-url' ] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'nocontainer_with_title_on_cdn_page_keeps_rocketcdn_data' => [
+	'nocontainer_with_title_on_cdn_page_prints_no_help_data' => [
 		'config'   => [
 			'type' => 'nocontainer_with_title',
 			'page' => 'page_cdn',
@@ -38,47 +37,39 @@ return [
 			],
 		],
 		'expected' => [
-			'contains'     => array_merge(
-				$contains,
-				[
-					$cdn_ctx,
-					'class="wpr-infoAction wpr-infoAction--help wpr-icon-help exclude-cdn-help-js"',
-					'data-rocketcdn-url="https://docs.example.org/rocketcdn"',
-					'data-other-cdn-url="https://docs.example.org/other-cdn"',
-				]
-			),
-			'not_contains' => [ 'data-rocketcdn-id', 'data-other-cdn-id', 'data-beacon-id' ],
+			'contains'     => [ $title ],
+			'not_contains' => array_merge( $no_help, [ 'data-rocketcdn-id', 'data-other-cdn-id', 'data-beacon-id', 'https://docs.example.org/' ] ),
 		],
 	],
-	'purge_cdn_cache_section_keeps_need_help' => [
+	'purge_cdn_cache_section_prints_no_help_button' => [
 		'config'   => [ 'type' => 'purge_cdn_cache_section' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ $cdn_ctx, 'wpr-cdn-purge__learn-more', 'Learn more about Purge' ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title, 'wpr-cdn-purge__learn-more', 'Learn more about Purge' ], 'not_contains' => $no_help ],
 	],
-	'nocontainer_with_title_prompt_has_no_markup' => [
+	'nocontainer_with_title_keeps_the_title_markup' => [
 		'config'   => [ 'type' => 'nocontainer_with_title', 'page' => 'page_cdn', 'title' => "Manage {$driver} Exclusions" ],
 		'expected' => [
-			'contains'     => [ "<h3 class=\"wpr-title2\">Manage {$driver} Exclusions</h3>", 'data-wap-prompt="I need help with &#039;Page title&#039; &gt; &#039;Manage RocketCDN Exclusions&#039;"' ],
-			'not_contains' => [ 'data-wap-prompt="I need help with &#039;Page title&#039; &gt; &#039;Manage &lt;span' ],
+			'contains'     => [ "<h3 class=\"wpr-title2\">Manage {$driver} Exclusions</h3>" ],
+			'not_contains' => $no_help,
 		],
 	],
-	'purge_cdn_cache_section_prompt_has_no_markup' => [
+	'purge_cdn_cache_section_keeps_the_title_markup' => [
 		'config'   => [ 'type' => 'purge_cdn_cache_section', 'title' => "Purge {$driver} Cache" ],
 		'expected' => [
-			'contains'     => [ "<h3 class=\"wpr-title2\">Purge {$driver} Cache</h3>", 'data-wap-prompt="I need help with &#039;Page title&#039; &gt; &#039;Purge RocketCDN Cache&#039;"' ],
-			'not_contains' => [ 'data-wap-prompt="I need help with &#039;Page title&#039; &gt; &#039;Purge &lt;span' ],
+			'contains'     => [ "<h3 class=\"wpr-title2\">Purge {$driver} Cache</h3>" ],
+			'not_contains' => $no_help,
 		],
 	],
-	'your_own_cdn_keeps_need_help' => [
+	'your_own_cdn_prints_no_help_button' => [
 		'config'   => [ 'type' => 'your_own_cdn' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ $cdn_ctx ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'rocketcdn_free_keeps_need_help' => [
+	'rocketcdn_free_prints_no_help_button' => [
 		'config'   => [ 'type' => 'rocketcdn_free' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ $cdn_ctx ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
-	'rocketcdn_paid_keeps_need_help' => [
+	'rocketcdn_paid_prints_no_help_button' => [
 		'config'   => [ 'type' => 'rocketcdn_paid' ],
-		'expected' => [ 'contains' => array_merge( $contains, $as_link, [ $cdn_ctx ] ), 'not_contains' => [] ],
+		'expected' => [ 'contains' => [ $title ], 'not_contains' => $no_help ],
 	],
 	'fields_container_converts_more_info_in_description' => [
 		'config'   => [ 'type' => 'fields_container', 'description' => 'Intro. <a href="https://docs.example.org/a" data-wpr-more-info data-beacon-article="abc" target="_blank" rel="noopener noreferrer">More info</a>' ],

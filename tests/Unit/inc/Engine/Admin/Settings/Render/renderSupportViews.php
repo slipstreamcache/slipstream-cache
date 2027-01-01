@@ -10,7 +10,7 @@ use WP_Rocket\Engine\Admin\Settings\Render;
 use WP_Rocket\Tests\Unit\TestCase;
 
 /**
- * Renders the real support launcher and navigation item templates.
+ * Renders the real navigation item template.
  *
  * Runs in a separate process: the real templates call WordPress functions when included.
  *
@@ -34,17 +34,6 @@ class Test_RenderSupportViews extends TestCase {
 		Functions\when( 'rocket_direct_filesystem' )->justReturn( $filesystem );
 
 		$this->render = new Render( dirname( __DIR__, 7 ) . '/views/settings', Mockery::mock( PluginFamily::class ) );
-	}
-
-	public function testSupportLauncherOpensTheContactPageInANewTab() {
-		$html = $this->render->generate( 'support-launcher', [ 'url' => 'https://wp-rocket.me/contact/' ] );
-
-		$this->assertStringContainsString( 'class="wpr-support-launcher"', $html );
-		$this->assertStringContainsString( 'href="https://wp-rocket.me/contact/"', $html );
-		$this->assertStringContainsString( 'target="_blank"', $html );
-		$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
-		$this->assertStringContainsString( 'title="Ask Support"', $html );
-		$this->assertStringContainsString( '(opens in a new tab)', $html );
 	}
 
 	public function testNavigationItemMarksTheChatOpener() {
