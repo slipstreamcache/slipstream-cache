@@ -42,8 +42,10 @@ class Test_DeactivateAndSnooze extends TestCase {
 				->once();
 		}
 
+		// Slipstream Cache: the plugin file is read from WP_ROCKET_FILE instead of being hard-coded.
+		Functions\when( 'plugin_basename' )->justReturn( 'slipstream-cache/slipstream-cache.php' );
 		Functions\expect( 'deactivate_plugins' )
-			->with( 'wp-rocket/wp-rocket.php' )
+			->with( 'slipstream-cache/slipstream-cache.php' )
 			->once();
 
 		$this->deactivation->deactivate_and_snooze( $config['snooze'] );

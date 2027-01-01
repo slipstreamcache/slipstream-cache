@@ -107,11 +107,8 @@ class TestDismissAddonCard extends TestCase {
 			->once()
 			->with( strtolower( $card_id ) )
 			->andReturn( $was_dismissed );
-		if ( null === $expected_banner ) {
-			Actions\expectDone( 'rocket_mixpanel_track_event' )->never();
-		} else {
-			Actions\expectDone( 'rocket_mixpanel_track_event' )->once()->with( 'Dashboard Banner Dismissed', [ 'banner' => $expected_banner ] );
-		}
+		// Slipstream Cache: no usage tracking, so no event is sent for any card.
+		Actions\expectDone( 'rocket_mixpanel_track_event' )->never();
 		$this->render->shouldReceive( 'get_addon_card_box_key' )
 			->once()
 			->with( strtolower( $card_id ) )

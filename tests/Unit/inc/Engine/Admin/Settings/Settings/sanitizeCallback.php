@@ -50,6 +50,10 @@ class Test_SanitizeCallback extends TestCase {
 
 		Functions\when( 'sanitize_text_field' )->returnArg();
 		Functions\when( 'rocket_valid_key' )->justReturn( true );
+		// Slipstream Cache: the "Settings saved" notice no longer depends on a licence key.
+		Functions\when( 'get_transient' )->justReturn( [] );
+		Functions\when( '__' )->returnArg();
+		Functions\when( 'add_settings_error' )->justReturn();
 
 		$sanitize_callback = $this->settings->sanitize_callback( $original );
 
@@ -73,6 +77,10 @@ class Test_SanitizeCallback extends TestCase {
 		} );
 		$this->stubWpParseUrl();
 		Functions\when( 'rocket_valid_key' )->justReturn( true );
+		// Slipstream Cache: the "Settings saved" notice no longer depends on a licence key.
+		Functions\when( 'get_transient' )->justReturn( [] );
+		Functions\when( '__' )->returnArg();
+		Functions\when( 'add_settings_error' )->justReturn();
 
 		$output = $this->settings->sanitize_callback( $input );
 
@@ -100,6 +108,10 @@ class Test_SanitizeCallback extends TestCase {
 
 		Functions\when( 'sanitize_text_field' )->returnArg();
 		Functions\when( 'rocket_valid_key' )->justReturn( true );
+		// Slipstream Cache: the "Settings saved" notice no longer depends on a licence key.
+		Functions\when( 'get_transient' )->justReturn( [] );
+		Functions\when( '__' )->returnArg();
+		Functions\when( 'add_settings_error' )->justReturn();
 
 		$sanitize_callback = $this->settings->sanitize_callback( $original );
 
@@ -141,6 +153,10 @@ class Test_SanitizeCallback extends TestCase {
 			->andReturn( 1 );
 
 		Functions\when( 'rocket_valid_key' )->justReturn( true );
+		// Slipstream Cache: the "Settings saved" notice no longer depends on a licence key.
+		Functions\when( 'get_transient' )->justReturn( [] );
+		Functions\when( '__' )->returnArg();
+		Functions\when( 'add_settings_error' )->justReturn();
 
 		$output = $this->settings->sanitize_callback( [ 'cdn' => 0 ] );
 
@@ -157,6 +173,10 @@ class Test_SanitizeCallback extends TestCase {
 			->andReturn( 1 );
 
 		Functions\when( 'rocket_valid_key' )->justReturn( true );
+		// Slipstream Cache: the "Settings saved" notice no longer depends on a licence key.
+		Functions\when( 'get_transient' )->justReturn( [] );
+		Functions\when( '__' )->returnArg();
+		Functions\when( 'add_settings_error' )->justReturn();
 
 		$output = $this->settings->sanitize_callback( [] );
 

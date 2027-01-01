@@ -7,7 +7,7 @@ return [
 						                '</head><body></body></html>',
 		'expected'              => '<html><head><title>Sample Page</title>' .
 										'</head><body></body></html>' .
-										"\n" . '<!-- This website is like a Rocket, isn\'t it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me' . ' -->',
+										"\n" . '<!-- Performance optimized by WP Rocket' . ' -->', // Slipstream Cache: no slogan and no link; the name is the one stubbed by the unit tests.
 	],
 	'testWPEngineAddFootprintWithWhitelabel' => [
 		'white_label_footprint' => true,
