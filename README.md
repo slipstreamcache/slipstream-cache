@@ -1,96 +1,65 @@
-# Welcome to the WP Rocket GitHub Repository
+# Slipstream Cache
 
-[![Unit/Integration tests](https://github.com/wp-media/wp-rocket/actions/workflows/test_wprocket_php8.yml/badge.svg)](https://github.com/wp-media/wp-rocket/actions/workflows/test_wprocket_php8.yml)
+> **Slipstream Cache is based on [WP Rocket](https://github.com/wp-media/wp-rocket)** (version 3.24.5).
+> It is an independent project. It is **not affiliated with, endorsed by or supported by WP Media**, the company behind WP Rocket.
+> Please do not contact WP Media or the WP Rocket support about Slipstream Cache.
 
-Feel free to browse the source and keep track of our plugin's progress. You can stay informed of our latest versions via our [blog](https://wp-rocket.me/blog/?utm_source=github&utm_medium=wp_rocket_profile) or via Twitter [@wp_rocket](https://twitter.com/wp_rocket).
+Slipstream Cache is a page caching and performance optimization plugin for WordPress. It keeps the features of WP Rocket that run on your own site and removes everything that depends on the vendor's account system and servers.
 
-We aim to help make the web faster, one WordPress website at a time. That’s why we created *WP Rocket*. It's a caching plugin that simplifies the process and helps decrease a website’s load time.
+## What is different from WP Rocket
 
-If you are not a developer, visit our [documentation](http://docs.wp-rocket.me/?utm_source=github&utm_medium=wp_rocket_profile).
+- **No licence key.** The plugin works as soon as it is activated. There is no account and no activation call.
+- **No calls to the vendor's servers.** The licence check, the update check, the usage statistics (Mixpanel), the support chat and the help widget are removed. As an extra safety net, the plugin refuses to send any request of its own to the vendor's hosts.
+- **No advertising.** The Imagify banners, the "Our plugins" page and the tutorial videos are removed.
+- **The vendor's update mechanism is removed**, so a site running Slipstream Cache is never switched back to the original plugin by an update.
+- **Features that run on the vendor's servers are switched off and hidden:** Remove Unused CSS, the automatic generation of critical CSS (and the "Optimize CSS delivery" block that depends on it), Rocket Insights, RocketCDN, the performance hints warm-up and the online refresh of the exclusion lists. The lists shipped with the plugin are used instead.
 
-## Documentation
+What stays: page cache, cache preloading, browser caching rules, GZIP, file minification, deferred and delayed JavaScript, lazy loading, font and media optimization, database clean-up, heartbeat control, your own CDN, the Cloudflare, Sucuri and Varnish add-ons, and the compatibility code for themes, plugins and hosting providers.
 
-Need detailed setup instructions?
+## Compatibility
 
-We are very proud of WP Rocket’s knowledge base.
-We have [documentation](http://docs.wp-rocket.me/?utm_source=github&utm_medium=wp_rocket_profile) in English and French.
+Slipstream Cache keeps the internal names of WP Rocket: the `WP_ROCKET_*` constants, the `rocket_*` and `wpr_*` functions and hooks, the PHP namespaces, the option names and the `rocket` text domain. Code written for WP Rocket (themes, plugins, snippets) keeps working, and existing translations are reused.
 
-You can also check out our [changelog](https://wp-rocket.me/changelog/?utm_source=github&utm_medium=wp_rocket_profile).
+For the same reason **Slipstream Cache and WP Rocket cannot run on the same site at the same time.** If WP Rocket is active, Slipstream Cache does not load and shows a notice in the admin area instead.
 
-## Composer installation
+## Installation
 
-You can use composer to install the plugin as a dependency:
+Slipstream Cache is not distributed through WordPress.org. To build it from this repository:
 
 ```
-composer require wp-media/wp-rocket
-```
-
-Then, in the plugin's folder, install the dependencies:
-```
-cd wp-content/plugins/wp-rocket/
+git clone https://github.com/slipstreamcache/slipstream-cache.git
+cd slipstream-cache
 composer install --no-dev --no-scripts
 ```
 
-To be able to validate your license and use the plugin, you will also have to manually define 2 constants in your wp-config.php file:
+Then copy the folder to `wp-content/plugins/slipstream-cache/` and activate the plugin. No constant and no key are needed.
 
-- `WP_ROCKET_EMAIL` which is the email for your WP Rocket account
-- `WP_ROCKET_KEY` which is your API Key
+## Updates
+
+The plugin does not update itself. New versions are published in this repository.
 
 ## Building assets
 
-Building the admin JS/CSS requires Node.js `^22.18.0 || >=24.11.0` (`.nvmrc` pins 24).
+Building the admin JS/CSS requires Node.js `^22.18.0 || >=24.11.0`.
 
 - Install the dependencies with `npm ci`.
 - Build with `npm run build:js && npm run build:css`.
 
-## Gulp Tasks
+## Tests
 
-| Command                         |                                               Description                                               |
-|---------------------------------|:-------------------------------------------------------------------------------------------------------:|
-| **CSS Tasks**                   |                                                                                                         |
-| `gulp build:saas:unmin`         |                      Builds Full admin CSS, the unminified version (wpr-admin.css)                      |
-| `gulp build:saas:min`           |                     Builds Full admin CSS, the minified version (wpr-admin.min.css)                     |
-| `gulp build:sass:all`           | Builds all admin CSS files (wpr-admin.css, wpr-admin.min.css, wpr-admin-rtl.css, wpr-admin-rtl.min.css) |
-| `gulp sass:watch`               |           Watches all admin CSS files mentioned above and builds them again with any change.            |
-| **JS Tasks**                    |                                                                                                         |
-| `gulp build:js:app:unmin`       |                     Builds admin app js file, the unminified version (wpr-admin.js)                     |
-| `gulp build:js:app:min`         |                    Builds admin app js file, the minified version (wpr-admin.min.js)                    |
-| `gulp build:js:lazyloadcss:min` |                 Builds lazyload CSS js file, the minified version (lazyload-css.min.js)                 |
-| `gulp build:js:all`             |  Builds all js files mentioned above (wpr-admin.js, wpr-admin.min.js, lazyload-css.min.js, wpr-beacon)  |
-| `gulp build:js:beacon`          |                   Builds beacon script (wpr-beacon.min.js, source file, and map file)                   |
-| `gulp js:watch`                 |                   Watches all js files changes and build them again with any change.                    |
+```
+composer install
+composer test-unit
+```
 
+## Bugs and security
 
-## Support
+Report bugs in the [issue tracker of this repository](https://github.com/slipstreamcache/slipstream-cache/issues). For a security problem, see [SECURITY.md](SECURITY.md). Do not report Slipstream Cache problems to WP Media.
 
-Need help with something? Open a [ticket](https://wp-rocket.me/support/?utm_source=github&utm_medium=wp_rocket_profile) and we will be happy to help you out!
+## Licence and credits
 
-## Bugs
+Slipstream Cache is free software, distributed under the [GNU General Public License, version 2 or later](LICENSE), the licence of WP Rocket.
 
-If you find an issue in WP Rocket, please let us know [here](https://github.com/wp-media/wp-rocket/issues).
-Be advised, this point of contact is to be used to report bugs and not to receive support. 
-Check out our [support page](https://wp-rocket.me/support/?utm_source=github&utm_medium=wp_rocket_profile) if you need to submit a ticket. 
+WP Rocket is Copyright 2013-2026 WP Rocket / WP Media and its [contributors](contributors.txt). Their copyright notices are kept in the source files. "WP Rocket", "RocketCDN" and "Imagify" are names of their respective owners and are used here only to describe where the code comes from.
 
-## Security Policy  
-  
-### Reporting Security Bugs  
-  
-You can report any security bugs found in the source code of the site-reviews plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/wp-rocket). The Patchstack team will assist you with verification, CVE assignment and take care of notifying the developers of this plugin.
-
-## Contributions
-
-Feel free to check out our [GitHub issues](https://github.com/wp-media/wp-rocket/issues) if you would like to request a feature. We always look forward to feedback and suggestions from the community to help us improve our plugins!
-
-## Want to know more about our WordPress plugins? 
-
-Visit [wp-media.me](https://wp-media.me/?utm_source=github&utm_medium=wp_rocket_profile). 
-
-We also make other plugins that help speed up WordPress websites. Check out:
-
-* [Imagify](https://imagify.io): it's a great WordPress plugin to optimize your images and speed up your website.
-
-## Special thanks
-
-Thank you BrowserStack for your support and helping us do cross-browser testing easily!
-
-[![BrowserStack](https://raw.githubusercontent.com/wp-media/wp-rocket/trunk/bin/browserstack.png)](https://browserstack.com)
+The files changed for Slipstream Cache carry a notice with the date of the change, and [MODIFICATIONS.md](MODIFICATIONS.md) lists what was changed.

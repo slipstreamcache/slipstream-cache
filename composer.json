@@ -1,18 +1,21 @@
 {
-	"name": "wp-media/wp-rocket",
-	"description": "Performance optimization plugin for WordPress",
+	"name": "slipstreamcache/slipstream-cache",
+	"description": "Page caching and performance optimization plugin for WordPress. Based on WP Rocket; independent, not affiliated with WP Media.",
 	"keywords": [
 		"wordpress",
 		"cache",
 		"minification",
 		"lazyload"
 	],
-	"homepage": "https://wp-rocket.me",
+	"homepage": "https://github.com/slipstreamcache/slipstream-cache",
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
-			"name": "WP Media",
-			"email": "contact@wp-media.me",
+			"name": "Slipstream Cache",
+			"homepage": "https://github.com/slipstreamcache"
+		},
+		{
+			"name": "WP Media (authors of WP Rocket, the original work)",
 			"homepage": "https://wp-media.me"
 		}
 	],
@@ -36,8 +39,8 @@
 		}
 	},
 	"support": {
-		"issues": "https://github.com/wp-media/wp-rocket/issues",
-		"source": "https://github.com/wp-media/wp-rocket"
+		"issues": "https://github.com/slipstreamcache/slipstream-cache/issues",
+		"source": "https://github.com/slipstreamcache/slipstream-cache"
 	},
 	"repositories": [
 		{
