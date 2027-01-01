@@ -42,11 +42,17 @@ function slipstream_cache_rebrand_text( $text ) {
  * Adjusts a translated text of the plugin before it is displayed.
  *
  * @param mixed $translation Translated text.
+ * @param mixed $text        Original text (the singular form for plurals).
  *
  * @return mixed
  */
-function slipstream_cache_filter_translation( $translation ) {
+function slipstream_cache_filter_translation( $translation, $text = '' ) {
 	if ( ! is_string( $translation ) || '' === $translation ) {
+		return $translation;
+	}
+
+	// A text that names Slipstream Cache, or that credits the original plugin, is one of ours: it names WP Rocket on purpose.
+	if ( is_string( $text ) && ( false !== strpos( $text, 'Slipstream Cache' ) || false !== stripos( $text, 'based on WP Rocket' ) ) ) {
 		return $translation;
 	}
 
@@ -61,10 +67,10 @@ function slipstream_cache_filter_translation( $translation ) {
 
 	return slipstream_cache_rebrand_text( $translation );
 }
-add_filter( 'gettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX );
-add_filter( 'gettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX );
-add_filter( 'ngettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX );
-add_filter( 'ngettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX );
+add_filter( 'gettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
+add_filter( 'gettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
+add_filter( 'ngettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
+add_filter( 'ngettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
 
 /**
  * Removes the links that have no address from a piece of HTML.
