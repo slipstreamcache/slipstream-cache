@@ -77,6 +77,7 @@ The exact differences can be listed with `git diff 405ce1941` (the commit of WP 
 - `inc/Engine/Plugin/ServiceProvider.php`: the updater, plugin information and renewal notice services are removed.
 - `inc/Engine/Saas/Admin/Notices.php`: the purchase link was removed (this module is switched off).
 - `inc/Engine/WPRocketUninstall.php`: the clean-up of the support chat was removed together with the chat.
+- `inc/Logger/Logger.php`: the comment written to wp-config.php in debug mode and the placeholder of removed cookie values use the new name.
 - `inc/Plugin.php`: the licence, updater, tracking, support, advertising and server-dependent modules are no longer registered; inert stand-ins are registered instead.
 - `inc/ThirdParty/Hostings/WPEngine.php`: the page footprint has no slogan and no link to the vendor.
 - `inc/ThirdParty/Themes/Divi.php`: the constructor no longer declares the type of a switched-off service, so that it accepts the inert stand-in.

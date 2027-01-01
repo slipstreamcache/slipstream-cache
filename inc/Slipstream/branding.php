@@ -73,19 +73,51 @@ add_filter( 'ngettext_rocket', 'slipstream_cache_filter_translation', PHP_INT_MA
 add_filter( 'ngettext_with_context_rocket', 'slipstream_cache_filter_translation', PHP_INT_MAX, 2 );
 
 /**
+ * Empties the address of the links that point to a vendor host.
+ *
+ * @param string $html HTML to display.
+ *
+ * @return string
+ */
+function slipstream_cache_blank_vendor_links( $html ) {
+	if ( false === stripos( $html, 'http' ) ) {
+		return $html;
+	}
+
+	$result = preg_replace_callback(
+		'#(\shref=)(["\'])(https?://[^"\'\s>]+)\2#i',
+		static function ( $link ) {
+			$host = (string) wp_parse_url( html_entity_decode( $link[3], ENT_QUOTES ), PHP_URL_HOST );
+
+			return slipstream_cache_is_vendor_host( $host ) ? $link[1] . $link[2] . $link[2] : $link[0];
+		},
+		$html
+	);
+
+	return is_string( $result ) ? $result : $html;
+}
+
+/**
  * Removes the links that have no address from a piece of HTML.
  *
  * The help links of the original plugin pointed to the vendor's help centre.
  * They are now printed with an empty address. A link that stands on its own
  * after a sentence ("More info"), or that is a button, is removed; a link
- * inside a sentence keeps its text and loses the link.
+ * inside a sentence keeps its text and loses the link. A link whose address
+ * is written in the code and points to a vendor host is treated the same way.
  *
  * @param mixed $html HTML to display.
  *
  * @return mixed
  */
 function slipstream_cache_clean_markup( $html ) {
-	if ( ! is_string( $html ) || ( false === strpos( $html, 'href=""' ) && false === strpos( $html, "href=''" ) ) ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'href=' ) ) {
+		return $html;
+	}
+
+	$html = slipstream_cache_blank_vendor_links( $html );
+
+	if ( false === strpos( $html, 'href=""' ) && false === strpos( $html, "href=''" ) ) {
 		return $html;
 	}
 

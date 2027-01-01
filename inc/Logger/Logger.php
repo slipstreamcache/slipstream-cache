@@ -1,4 +1,8 @@
 <?php
+/*
+ * Modified for Slipstream Cache on 2027-01-01: the comment written to wp-config.php in debug mode and the placeholder of removed cookie values use the new name.
+ * Based on the file of WP Rocket 3.24.5 (GPLv2 or later). See MODIFICATIONS.md.
+ */
 namespace WP_Rocket\Logger;
 
 use WP_Rocket\Dependencies\Monolog\Logger as Monologger;
@@ -616,7 +620,7 @@ class Logger {
 
 		if ( $enable ) {
 			// Add the constant.
-			$define  = "define( 'WP_ROCKET_DEBUG', true ); // Added by WP Rocket.\r\n";
+			$define  = "define( 'WP_ROCKET_DEBUG', true ); // Added by Slipstream Cache.\r\n";
 			$content = preg_replace( '@<\?php\s*@i', "<?php\n$define", $content, 1 );
 		}
 
@@ -668,7 +672,7 @@ class Logger {
 
 		foreach ( $cookies as $cookie_name => $value ) {
 			if ( preg_match( $pattern, $cookie_name ) ) {
-				$cookies[ $cookie_name ] = 'Value removed by WP Rocket.';
+				$cookies[ $cookie_name ] = 'Value removed by Slipstream Cache.';
 			}
 		}
 
