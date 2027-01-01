@@ -1,3 +1,4 @@
+// Modified for Slipstream Cache on 2027-01-01: vendor service modules removed from the bundle (see the end of the file).
 // Add greensock lib for animations
 import '../lib/greensock/TweenLite.min.js';
 import '../lib/greensock/TimelineLite.min.js';
@@ -10,12 +11,10 @@ import '../global/cdn-driver.js';
 import '../global/pageManager.js';
 import '../global/main.js';
 import '../global/fields.js';
-import '../global/beacon.js';
-import '../global/wap.js';
 import '../global/ajax.js';
-import '../global/recommendations-widget.js';
-import '../global/rocketcdn.js';
-import '../global/rocketcdn-subscription-polling.js';
 import '../global/countdown.js';
-import '../global/mixpanel.js'
 import '../global/sidebar.js'
+
+// Slipstream Cache (2027-01-01): the modules that talk to the vendor's services are no longer bundled:
+// beacon.js (help widget), wap.js (support chat), recommendations-widget.js, rocketcdn.js,
+// rocketcdn-subscription-polling.js and mixpanel.js (usage tracking).
