@@ -168,8 +168,10 @@ class DeactivationIntent extends Abstract_Render {
 		wp_enqueue_script( 'micromodal', rocket_get_constant( 'WP_ROCKET_ASSETS_JS_URL' ) . 'micromodal.min.js', null, '0.4.10', true );
 		wp_add_inline_script(
 			'micromodal',
+			// Slipstream Cache: the link is found by its modal attribute, since its id follows the plugin name.
 			'window.addEventListener("DOMContentLoaded", (event) => {
-			document.getElementById("deactivate-wp-rocket").addEventListener("click", (event) => {event.preventDefault();});MicroModal.init();
+			const link = document.querySelector("a[data-micromodal-trigger=\'wpr-deactivation-modal\']");
+			if (link) {link.addEventListener("click", (event) => {event.preventDefault();});}MicroModal.init();
 		  });'
 		);
 	}
